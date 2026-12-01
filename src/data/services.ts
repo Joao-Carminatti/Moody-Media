@@ -121,8 +121,24 @@ export const process: [string, string][] = [
   ["Otimização", "Ajustamos o que os dados mostram."],
 ];
 export const faq = [
-  { q: "Quem paga o investimento em anúncios?", a: "O cliente paga direto às plataformas; nosso serviço de gestão é cobrado à parte." },
-  { q: "Como funciona a contratação?", a: "Começamos por um diagnóstico gratuito, depois enviamos proposta e contrato transparente." },
-  { q: "Como são os relatórios?", a: "Mensais, em linguagem clara, com o que foi feito e os próximos passos." },
-  { q: "Há fidelidade contratual?", a: "[DEFINIR PRAZO E CONDIÇÕES COM O SÓCIO]" },
+  {
+    q: "Preciso contratar os três serviços juntos?",
+    a: "Não. Dá pra começar só por tráfego, só por social media ou só pelo site. Mas quando as três frentes andam juntas, uma potencializa a outra — o site converte melhor o tráfego, o social aquece o público e tudo reporta na mesma meta.",
+  },
+  {
+    q: "Já tenho perfil e site, começo do zero?",
+    a: "Não. Começamos por um diagnóstico do que já existe: o que funciona a gente mantém e potencializa, o que trava a gente corrige.",
+  },
+  {
+    q: "Como funciona o contrato?",
+    a: "Trabalhamos com um período mínimo de 3 meses — e não é pra prender ninguém. É o tempo real que a gente precisa pra montar a medição, tirar as campanhas do aprendizado e começar a otimizar com base em dado. Resultado de tráfego e conteúdo não aparece em duas semanas; em 90 dias dá pra construir e mostrar evolução de verdade. Depois desse período, a relação segue mês a mês.",
+  },
+  {
+    q: "Em quanto tempo vejo resultados?",
+    a: "Depende da frente. Tráfego costuma dar os primeiros sinais em algumas semanas, mas o resultado consistente vem depois do aprendizado e da otimização — por isso o contrato de 3 meses. Site e SEO maturam mais devagar. A gente deixa o prazo de cada coisa claro já no diagnóstico.",
+  },
+  {
+    q: "Quem paga os anúncios?",
+    a: "A verba dos anúncios é sempre sua e paga direto nas plataformas (Meta, Google, LinkedIn). Nossa cobrança é só a gestão, separada — assim você tem controle total do investimento e transparência de pra onde vai cada real.",
+  },
 ];
