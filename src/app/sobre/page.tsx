@@ -18,7 +18,7 @@ export default function Sobre() {
                 <div aria-hidden="true" className="grid size-16 place-items-center rounded-full border border-white/15 font-display text-xl text-white/70">{p.name.split(" ").filter((_, k, a) => k === 0 || k === a.length - 1).map((n) => n[0]).join("")}</div>
                 <h2 className="mt-6 text-2xl font-light">{p.name}</h2>
                 <p className="mt-1 text-sm text-muted">{p.role}</p>
-                <p className="mt-4 text-white/75">{p.bio}</p>
+                <p className="mt-4 whitespace-pre-line text-white/75">{p.bio}</p>
               </article>
             </Reveal>
           ))}
