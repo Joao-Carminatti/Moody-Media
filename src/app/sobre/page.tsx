@@ -10,7 +10,7 @@ export default function Sobre() {
     <main>
       <PageHeader eyebrow="Sobre" title={`Quem está por trás da ${site.name}`} em="e como trabalhamos." lead={`Agência 100% remota, atendendo empresas do ${site.regions}. Somos uma agência nova e priorizamos método, transparência e atendimento direto.`} />
       <section className="mx-auto max-w-5xl px-5 py-20 md:py-28">
-        <p className="label">Sócios</p>
+        <p className="eyebrow-g">Sócios</p>
         <div className="mt-10 grid gap-10 md:grid-cols-2">
           {site.partners.map((p, i) => (
             <Reveal key={p.name} delay={i * 0.1}>
@@ -26,7 +26,7 @@ export default function Sobre() {
       </section>
       <section className="border-y border-white/10 bg-ink-2 py-20 md:py-28">
         <div className="mx-auto max-w-5xl px-5">
-          <p className="label">Como pensamos</p>
+          <p className="eyebrow-g">Como pensamos</p>
           <h2 className="mt-4 max-w-3xl text-3xl font-light leading-[1.1] md:text-5xl">Princípios que <span className="hl">guiam o trabalho.</span></h2>
           <div className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
             {why.map(([t, d], i) => <div key={t} className="border-t border-white/15 pt-6"><span className="font-display text-sm text-white/40">0{i + 1}</span><h3 className="mt-3 text-xl font-normal">{t}</h3><p className="mt-2 text-muted">{d}</p></div>)}

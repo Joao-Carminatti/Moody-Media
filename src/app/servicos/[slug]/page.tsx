@@ -52,7 +52,7 @@ export default async function Service({ params }: P) {
       <section className="border-t border-white/[0.07]">
         <div className="mx-auto grid max-w-6xl gap-16 px-5 py-24 md:py-40 lg:grid-cols-[1.5fr_1fr] lg:items-end">
           <div>
-            <p className="label">Quando faz sentido</p>
+            <p className="eyebrow-g">Quando faz sentido</p>
             <h2 className="mt-8 text-[clamp(2.2rem,5.4vw,4.5rem)] font-extralight leading-[1.07]">Problemas que costumamos <span className="hl">resolver.</span></h2>
           </div>
           <ul className="grid gap-7">
@@ -71,7 +71,7 @@ export default async function Service({ params }: P) {
       <section id="entregaveis" className="scroll-mt-16 border-t border-white/[0.07] bg-ink-2/50">
         <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:py-36 lg:grid-cols-[1fr_1.7fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="label">Entregáveis</p>
+            <p className="eyebrow-g">Entregáveis</p>
             <h2 className={h2}>O que está <span className="hl">incluído.</span></h2>
             {s.note && <p className="mt-8 max-w-sm border-l border-white/25 pl-5 text-sm font-light text-white/65">{s.note}</p>}
           </div>
@@ -103,13 +103,13 @@ export default async function Service({ params }: P) {
       <section className="border-t border-white/[0.07]">
         <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:py-36 lg:grid-cols-[1fr_1.7fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="label">Como medimos</p>
+            <p className="eyebrow-g">Como medimos</p>
             <h2 className={h2}>Indicadores no seu <span className="hl">relatório.</span></h2>
           </div>
           <ul className="grid gap-10 self-start">
             {s.metrics.map((x, i) => (
               <li key={x} className="relative min-h-[7rem] list-none">
-                <span aria-hidden="true" className="pointer-events-none absolute -top-6 left-0 select-none font-display text-[8rem] font-extralight leading-none text-white/[0.05] md:text-[10rem]">0{i + 1}</span>
+                <span aria-hidden="true" className="pointer-events-none absolute -top-6 left-0 select-none font-display text-[8rem] font-extralight leading-none text-brand/[0.12] md:text-[10rem]">0{i + 1}</span>
                 <Reveal delay={0.05}><div className="relative pt-9"><p className="max-w-md text-2xl font-light">{x}</p></div></Reveal>
               </li>
             ))}
@@ -122,7 +122,7 @@ export default async function Service({ params }: P) {
         <section className="border-t border-white/[0.07] bg-ink-2/50">
           <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:py-36 lg:grid-cols-[1fr_1.7fr]">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <p className="label">Dúvidas</p>
+              <p className="eyebrow-g">Dúvidas</p>
               <h2 className={h2}>Perguntas sobre <span className="hl">{s.title.toLowerCase()}.</span></h2>
             </div>
             <div className="self-start border-b border-white/10">
@@ -140,7 +140,7 @@ export default async function Service({ params }: P) {
       {/* 7. COMBINE: centralizado, linhas com seta */}
       <section className="border-t border-white/[0.07]">
         <div className="mx-auto max-w-5xl px-5 py-24 text-center md:py-36">
-          <p className="label">Combine</p>
+          <p className="eyebrow-g">Combine</p>
           <h2 className={`${h2} mx-auto max-w-3xl`}>Funciona melhor <span className="hl">junto.</span></h2>
           <div className="mt-14 border-b border-white/10 text-left">
             {others.map((o) => (
@@ -155,7 +155,7 @@ export default async function Service({ params }: P) {
 
       {/* 8. CTA FINAL: quase tela cheia */}
       <section className="glow relative flex min-h-[80svh] flex-col items-center justify-center border-t border-white/[0.07] px-5 py-28 text-center">
-        <p className="label">Próximo passo</p>
+        <p className="eyebrow-g">Próximo passo</p>
         <h2 className="mx-auto mt-8 max-w-5xl text-[clamp(2.6rem,7vw,6rem)] font-extralight leading-[1.04]">Vamos conversar sobre <span className="hl">{s.title.toLowerCase()}?</span></h2>
         <p className="mx-auto mt-8 max-w-xl text-lg font-light text-muted">O diagnóstico é gratuito e sem compromisso. Você sai com um plano claro, mesmo que decida não contratar.</p>
         <div className="mt-12"><Cta href="/contato" id={`servico_${s.slug}_final`}>Solicitar diagnóstico gratuito <span aria-hidden="true">→</span></Cta></div>

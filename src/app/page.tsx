@@ -10,11 +10,6 @@ import { CaseCard } from "@/components/CaseCard";
 import { TimelineH } from "@/components/TimelineH";
 
 const h2 = "mt-6 text-3xl font-light leading-[1.1] md:text-5xl";
-const problems = [
-  ["Presença sem direção", "Postar todo dia sem estratégia gera alcance, mas não gera cliente."],
-  ["Anúncio sem medição", "Sem rastreamento correto, você otimiza no escuro e paga pelo clique errado."],
-  ["Site que não converte", "O clique chega, mas uma página lenta ou confusa deixa a venda escapar."],
-];
 
 export default function Home() {
   const ld = [
@@ -36,7 +31,7 @@ export default function Home() {
       <section id="servicos" className="border-t border-white/[0.07] bg-ink-2/50">
         <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:py-36 lg:grid-cols-[1fr_1.7fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="label">Serviços</p>
+            <p className="eyebrow-g">Serviços</p>
             <h2 className={h2}>Três frentes. <span className="hl">Uma estratégia.</span></h2>
             <p className="mt-6 max-w-sm font-light text-muted">Conteúdo, anúncios e site pensados juntos, com as mesmas metas e o mesmo relatório.</p>
           </div>
@@ -69,41 +64,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. MANIFESTO: texto grande à esquerda, lista pequena à direita */}
-      <section className="border-t border-white/[0.07] bg-ink-2/50">
-        <div className="mx-auto grid max-w-6xl gap-16 px-5 py-28 md:py-44 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-          <div>
-            <p className="label">O problema</p>
-            <h2 className="mt-8 text-[clamp(2.4rem,6vw,5rem)] font-extralight leading-[1.06]">
-              Você não precisa de mais posts. Precisa de um <span className="hl">sistema.</span>
-            </h2>
-          </div>
-          <ul className="grid gap-7">
-            {problems.map(([t, d], i) => (
-              <li key={t} className="list-none">
-                <Reveal delay={i * 0.08}>
-                  <div className="border-l border-white/20 pl-5">
-                    <h3 className="text-lg font-normal">{t}</h3>
-                    <p className="mt-1 text-sm font-light text-muted">{d}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 4. DIFERENCIAIS: numerais grandes ao fundo, título fixo à esquerda */}
+      {/* 3. DIFERENCIAIS: numerais grandes ao fundo, título fixo à esquerda */}
       <section className="border-t border-white/[0.07]">
         <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:py-36 lg:grid-cols-[1fr_1.7fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="label">Por que nós</p>
+            <p className="eyebrow-g">Por que nós</p>
             <h2 className={h2}>O que nos <span className="hl">diferencia.</span></h2>
           </div>
           <ul className="grid gap-12 self-start">
             {why.map(([t, d], i) => (
               <li key={t} className="relative min-h-[9rem] list-none">
-                <span aria-hidden="true" className="pointer-events-none absolute -top-8 left-0 select-none font-display text-[9rem] font-extralight leading-none text-white/[0.05] md:text-[12rem]">0{i + 1}</span>
+                <span aria-hidden="true" className="pointer-events-none absolute -top-8 left-0 select-none font-display text-[9rem] font-extralight leading-none text-brand/[0.12] md:text-[12rem]">0{i + 1}</span>
                 <Reveal delay={0.05}>
                   <div className="relative pt-10">
                     <h3 className="text-2xl font-light">{t}</h3>
@@ -116,11 +87,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. PORTFÓLIO */}
+      {/* 4. PORTFÓLIO */}
       {cases.length > 0 && (
         <section className="border-t border-white/[0.07]">
           <div className="mx-auto max-w-5xl px-5 py-24 text-center md:py-36">
-            <p className="label">Portfólio</p>
+            <p className="eyebrow-g">Portfólio</p>
             <h2 className={`${h2} mx-auto max-w-3xl`}>Nosso trabalho <span className="hl">em prática.</span></h2>
             <div className="mt-16 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
               {cases.slice(0, 3).map((c, i) => <Reveal key={c.slug} delay={i * 0.08}><CaseCard c={c} /></Reveal>)}
@@ -132,7 +103,7 @@ export default function Home() {
 
       {testimonials.length > 0 && (
         <section className="mx-auto max-w-5xl px-5 pb-24 text-center md:pb-36">
-          <p className="label">Depoimentos</p>
+          <p className="eyebrow-g">Depoimentos</p>
           <h2 className={`${h2} mx-auto max-w-3xl`}>O que dizem os clientes</h2>
           <div className="mt-14 grid gap-8 text-left md:grid-cols-2">
             {testimonials.map((t) => (
@@ -149,7 +120,7 @@ export default function Home() {
       <section className="border-t border-white/[0.07] bg-ink-2/50">
         <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:py-36 lg:grid-cols-[1fr_1.7fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="label">Dúvidas</p>
+            <p className="eyebrow-g">Dúvidas</p>
             <h2 className={h2}>Antes de você <span className="hl">perguntar.</span></h2>
           </div>
           <div className="self-start border-b border-white/10">
@@ -168,7 +139,7 @@ export default function Home() {
 
       {/* 7. CTA FINAL: quase tela cheia */}
       <section className="glow relative flex min-h-[85svh] flex-col items-center justify-center border-t border-white/[0.07] px-5 py-28 text-center">
-        <p className="label">Próximo passo</p>
+        <p className="eyebrow-g">Próximo passo</p>
         <h2 className="mx-auto mt-8 max-w-5xl text-[clamp(2.8rem,8vw,7rem)] font-extralight leading-[1.03]">
           Vamos descobrir a sua <span className="hl">oportunidade?</span>
         </h2>

@@ -10,7 +10,7 @@ export default function Contato() {
       <PageHeader eyebrow="Contato" title="Solicite seu diagnóstico" em="gratuito." lead="Conte um pouco sobre o seu negócio. Respondemos com os próximos passos, sem compromisso." />
       <section className="mx-auto grid max-w-5xl gap-14 px-5 py-16 md:py-24 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <p className="label">Prefere falar direto?</p>
+          <p className="eyebrow-g">Prefere falar direto?</p>
           <ul className="mt-8 grid gap-6 text-lg">
             <li><span className="block text-sm text-muted">WhatsApp</span><WhatsAppLink href={waLink("Olá! Quero um diagnóstico gratuito.")} className="link-line">Chamar agora →</WhatsAppLink></li>
             <li><span className="block text-sm text-muted">E-mail</span><a className="link-line break-all" href={`mailto:${site.email}`}>{site.email}</a></li>

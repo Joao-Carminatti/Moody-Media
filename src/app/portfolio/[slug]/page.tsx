@@ -43,8 +43,8 @@ export default async function Case({ params }: P) {
 
         {(c.challenge || c.solution) && (
           <div className="mt-20 grid gap-14 md:grid-cols-2">
-            {c.challenge && <div><p className="label">O desafio</p><p className="mt-5 text-lg font-light text-white/80">{c.challenge}</p></div>}
-            {c.solution && <div><p className="label">A solução</p><p className="mt-5 text-lg font-light text-white/80">{c.solution}</p></div>}
+            {c.challenge && <div><p className="eyebrow-g">O desafio</p><p className="mt-5 text-lg font-light text-white/80">{c.challenge}</p></div>}
+            {c.solution && <div><p className="eyebrow-g">A solução</p><p className="mt-5 text-lg font-light text-white/80">{c.solution}</p></div>}
           </div>
         )}
 
@@ -60,13 +60,13 @@ export default async function Case({ params }: P) {
 
       {cases.length > 1 && (
         <Link href={`/portfolio/${next.slug}`} className="group block border-t border-white/[0.07] px-5 py-16 text-center transition-colors hover:bg-white/[0.02]">
-          <p className="label">Próximo projeto</p>
+          <p className="eyebrow-g">Próximo projeto</p>
           <p className="mt-4 text-3xl font-light md:text-4xl">{next.title} <span aria-hidden="true" className="inline-block text-white/40 transition-transform group-hover:translate-x-2 group-hover:text-white">→</span></p>
         </Link>
       )}
 
       <section className="glow border-t border-white/[0.07] px-5 py-28 text-center">
-        <p className="label">Seu projeto</p>
+        <p className="eyebrow-g">Seu projeto</p>
         <h2 className="mx-auto mt-6 max-w-3xl text-4xl font-extralight leading-[1.08] md:text-6xl">Vamos construir o <span className="hl">próximo?</span></h2>
         <div className="mt-11"><Cta href="/contato" id={`case_${c.slug}`}>Agendar diagnóstico gratuito <span aria-hidden="true">→</span></Cta></div>
       </section>

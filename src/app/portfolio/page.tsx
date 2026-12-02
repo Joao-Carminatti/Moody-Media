@@ -20,7 +20,7 @@ export default function Portfolio() {
         )}
       </section>
       <section className="glow border-t border-white/[0.07] px-5 py-28 text-center">
-        <p className="label">Seu projeto</p>
+        <p className="eyebrow-g">Seu projeto</p>
         <h2 className="mx-auto mt-6 max-w-3xl text-4xl font-extralight leading-[1.08] md:text-6xl">O próximo case pode ser <span className="hl">o seu.</span></h2>
         <div className="mt-11"><Cta href="/contato" id="portfolio_cta">Agendar diagnóstico gratuito <span aria-hidden="true">→</span></Cta></div>
       </section>

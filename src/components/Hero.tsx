@@ -17,7 +17,7 @@ export function Hero() {
         <div className="rise hair mt-7" style={d(0.4)} aria-hidden="true" />
 
         <h1 className="rise mt-12 text-[clamp(2.7rem,7.4vw,5.75rem)] font-extralight leading-[1.04]" style={d(0.5)}>
-          Crescimento não é <span className="block hl">sorte.</span>
+          Crescimento não é <span className="block text-brand">sorte.</span>
         </h1>
         <p className="rise mt-9 max-w-2xl text-lg font-light text-white/75 md:text-2xl" style={d(0.8)}>
           É método aplicado a presença, anúncios e site: planejado, medido e ajustado todo mês.
