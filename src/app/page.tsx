@@ -98,7 +98,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:py-36 lg:grid-cols-[1fr_1.7fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="label">Por que nós</p>
-            <h2 className={h2}>Diferenciais que você pode <span className="hl">verificar.</span></h2>
+            <h2 className={h2}>O que nos <span className="hl">diferencia.</span></h2>
           </div>
           <ul className="grid gap-12 self-start">
             {why.map(([t, d], i) => (

@@ -16,11 +16,11 @@ export const cases: Case[] = [
   { slug: "exemplo-presenca-restaurante", title: "Presença digital para restaurante", segment: "Alimentação", summary: "Exemplo do formato de entrega: linha editorial, calendário de conteúdo e acompanhamento de métricas.", services: ["social-media"], demo: true },
 ];
 export const testimonials: { name: string; role: string; text: string }[] = [];
-export const why = [
-  ["Método documentado", "Cada projeto segue as mesmas etapas, do diagnóstico à otimização."],
-  ["Performance técnica", "Sites rápidos e acessíveis, medidos com Lighthouse."],
-  ["Comunicação clara", "Relatórios em linguagem simples, sem jargão."],
-  ["Atendimento próximo", "Você fala direto com os sócios."],
+export const why: [string, string][] = [
+  ["Estratégia que une as frentes", "Social, tráfego e site trabalhando com uma meta e um plano só — não três serviços soltos puxando pra lados diferentes."],
+  ["Medição e atribuição montadas do zero", "Configuramos GTM, eventos e conversões na sua conta e cruzamos os canais, pra você saber de onde veio cada lead e otimizar com dado limpo."],
+  ["Site pensado pra converter", "Velocidade, estrutura e CRO. Não é site bonito que não traz cliente — é página feita pra vender."],
+  ["Otimização por dado, não achismo", "Decisões por CPA, ROAS e CTR reais, com ajuste contínuo mês a mês — não por “feeling”."],
 ];
 export const serviceFaq: Record<string, { q: string; a: string }[]> = {
   "social-media": [{ q: "Quantas postagens por mês?", a: "[DEFINIR PACOTES]" }, { q: "Vocês produzem as imagens?", a: "Sim, conforme o plano contratado." }],
