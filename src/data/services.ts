@@ -16,7 +16,7 @@ export type Service = {
   note?: string;
 };
 
-export const services: Service[] = [
+const allServices: Service[] = [
   {
     slug: "social-media",
     title: "Social Media",
@@ -112,6 +112,12 @@ export const services: Service[] = [
     metrics: ["Pontuação Lighthouse (desempenho, acessibilidade e SEO)", "Velocidade de carregamento no celular", "Taxa de contato por visita", "Indexação nos buscadores"],
   },
 ];
+
+// Ordem de exibição dos serviços em todo o site
+const order = ["trafego-pago", "social-media", "websites"];
+export const services: Service[] = [...allServices].sort(
+  (a, b) => order.indexOf(a.slug) - order.indexOf(b.slug),
+);
 
 export const process: [string, string][] = [
   ["Diagnóstico", "Entendemos negócio, público e concorrência."],

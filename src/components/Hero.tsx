@@ -13,7 +13,7 @@ export function Hero() {
 
       <div className="mx-auto flex min-h-[calc(100svh-4.25rem)] max-w-5xl flex-col items-center justify-center px-5 py-20 text-center">
         <p className="rise text-sm font-semibold uppercase tracking-[0.4em] md:text-base" style={d(0.1)}>{site.name}</p>
-        <p className="rise label mt-4 !text-[0.65rem] md:!text-xs" style={d(0.25)}>Social media · Tráfego pago · Websites</p>
+        <p className="rise label mt-4 !text-[0.65rem] md:!text-xs" style={d(0.25)}>Tráfego pago · Social media · Websites</p>
         <div className="rise hair mt-7" style={d(0.4)} aria-hidden="true" />
 
         <h1 className="rise mt-12 text-[clamp(2.7rem,7.4vw,5.75rem)] font-extralight leading-[1.04]" style={d(0.5)}>

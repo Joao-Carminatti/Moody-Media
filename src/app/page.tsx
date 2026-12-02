@@ -32,31 +32,7 @@ export default function Home() {
         </section>
       )}
 
-      {/* 1. MANIFESTO: texto grande à esquerda, lista pequena à direita */}
-      <section className="border-t border-white/[0.07]">
-        <div className="mx-auto grid max-w-6xl gap-16 px-5 py-28 md:py-44 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-          <div>
-            <p className="label">O problema</p>
-            <h2 className="mt-8 text-[clamp(2.4rem,6vw,5rem)] font-extralight leading-[1.06]">
-              Você não precisa de mais posts. Precisa de um <span className="hl">sistema.</span>
-            </h2>
-          </div>
-          <ul className="grid gap-7">
-            {problems.map(([t, d], i) => (
-              <li key={t} className="list-none">
-                <Reveal delay={i * 0.08}>
-                  <div className="border-l border-white/20 pl-5">
-                    <h3 className="text-lg font-normal">{t}</h3>
-                    <p className="mt-1 text-sm font-light text-muted">{d}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 2. SERVIÇOS: título fixo à esquerda, linhas grandes à direita */}
+      {/* 1. SERVIÇOS: título fixo à esquerda, linhas grandes à direita */}
       <section id="servicos" className="border-t border-white/[0.07] bg-ink-2/50">
         <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:py-36 lg:grid-cols-[1fr_1.7fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -84,12 +60,36 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. MÉTODO: fundo claro + linha do tempo que se desenha ao rolar */}
+      {/* 2. MÉTODO: fundo claro + linha do tempo que se desenha ao rolar */}
       <section id="metodo" className="scroll-mt-16 bg-[#eceef3] text-ink">
         <div className="mx-auto max-w-6xl px-5 py-24 md:py-36">
           <p className="label !text-[#4a4f5e]">Método</p>
           <h2 className={`${h2} max-w-3xl`}>Do diagnóstico à <span className="text-[#4b5d85]">otimização.</span></h2>
           <div className="mt-20"><TimelineH steps={steps} light /></div>
+        </div>
+      </section>
+
+      {/* 3. MANIFESTO: texto grande à esquerda, lista pequena à direita */}
+      <section className="border-t border-white/[0.07] bg-ink-2/50">
+        <div className="mx-auto grid max-w-6xl gap-16 px-5 py-28 md:py-44 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+          <div>
+            <p className="label">O problema</p>
+            <h2 className="mt-8 text-[clamp(2.4rem,6vw,5rem)] font-extralight leading-[1.06]">
+              Você não precisa de mais posts. Precisa de um <span className="hl">sistema.</span>
+            </h2>
+          </div>
+          <ul className="grid gap-7">
+            {problems.map(([t, d], i) => (
+              <li key={t} className="list-none">
+                <Reveal delay={i * 0.08}>
+                  <div className="border-l border-white/20 pl-5">
+                    <h3 className="text-lg font-normal">{t}</h3>
+                    <p className="mt-1 text-sm font-light text-muted">{d}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
