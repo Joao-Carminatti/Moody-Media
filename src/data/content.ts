@@ -11,6 +11,16 @@ export type Case = {
   url?: string; image?: string; demo?: boolean;
 };
 export const cases: Case[] = [
+    {
+    slug: "cleiton-molon",
+    title: "Cleiton Molon, Consultor Imobiliário",
+    segment: "Mercado imobiliário",
+    summary: "Site em desenvolvimento para um consultor imobiliário de Florianópolis, com foco em gerar contatos: imóveis à venda, lançamentos e atendimento direto por WhatsApp e e-mail.",
+    services: ["websites"],
+    image: "/portfolio/cleiton-molon.png",
+    challenge: "Apresentar com seriedade um consultor com 17 anos de atuação em Florianópolis e Grande Florianópolis e levar o visitante até o contato, sem depender de redes sociais.",
+    solution: "Site em Next.js com páginas separadas para imóveis à venda, lançamentos e para quem quer vender seu imóvel, visual clean e moderno, animações discretas e contato por WhatsApp e e-mail.",
+  },
   { slug: "exemplo-site-clinica", title: "Site institucional para clínica", segment: "Saúde e bem-estar", summary: "Exemplo do formato de entrega: site rápido, páginas por especialidade e botão de agendamento pelo WhatsApp.", services: ["websites"], demo: true },
   { slug: "exemplo-campanhas-varejo", title: "Campanhas para loja de varejo", segment: "Varejo", summary: "Exemplo do formato de entrega: rastreamento de conversões, campanhas no Meta Ads e relatório mensal.", services: ["trafego-pago", "social-media"], demo: true },
   { slug: "exemplo-presenca-restaurante", title: "Presença digital para restaurante", segment: "Alimentação", summary: "Exemplo do formato de entrega: linha editorial, calendário de conteúdo e acompanhamento de métricas.", services: ["social-media"], demo: true },
