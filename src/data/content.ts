@@ -1,30 +1,6 @@
-// Dados reais entram aqui. Listas vazias => seções ocultas (nada de cases/números inventados).
+// Dados reais entram aqui. Listas vazias => seções ocultas (nada de números ou depoimentos inventados).
 export const stats: { value: number; label: string; suffix?: string }[] = [];
-// PORTFÓLIO. Cada item vira um card na home, em /portfolio e uma página em /portfolio/<slug>.
-// Itens com demo: true aparecem marcados como "Demonstração". Troque pelos projetos reais e remova o demo.
-// Imagem: coloque o print em public/portfolio/<arquivo>.webp (16:10, ~1600x1000) e use image: "/portfolio/<arquivo>.webp".
-// results: só com dados reais e verificáveis (ex.: ["Lighthouse mobile", "98"]). Vazio = bloco oculto.
-export type Case = {
-  slug: string; title: string; segment: string; year?: string; summary: string;
-  services: ("social-media" | "trafego-pago" | "websites")[];
-  challenge?: string; solution?: string; results?: [string, string][];
-  url?: string; image?: string; demo?: boolean;
-};
-export const cases: Case[] = [
-    {
-    slug: "cleiton-molon",
-    title: "Cleiton Molon, Consultor Imobiliário",
-    segment: "Mercado imobiliário",
-    summary: "Site em desenvolvimento para um consultor imobiliário de Florianópolis, com foco em gerar contatos: imóveis à venda, lançamentos e atendimento direto por WhatsApp e e-mail.",
-    services: ["websites"],
-    image: "/portfolio/cleiton-molon.png",
-    challenge: "Apresentar com seriedade um consultor com 17 anos de atuação em Florianópolis e Grande Florianópolis e levar o visitante até o contato, sem depender de redes sociais.",
-    solution: "Site em Next.js com páginas separadas para imóveis à venda, lançamentos e para quem quer vender seu imóvel, visual clean e moderno, animações discretas e contato por WhatsApp e e-mail.",
-  },
-  { slug: "exemplo-site-clinica", title: "Site institucional para clínica", segment: "Saúde e bem-estar", summary: "Exemplo do formato de entrega: site rápido, páginas por especialidade e botão de agendamento pelo WhatsApp.", services: ["websites"], demo: true },
-  { slug: "exemplo-campanhas-varejo", title: "Campanhas para loja de varejo", segment: "Varejo", summary: "Exemplo do formato de entrega: rastreamento de conversões, campanhas no Meta Ads e relatório mensal.", services: ["trafego-pago", "social-media"], demo: true },
-  { slug: "exemplo-presenca-restaurante", title: "Presença digital para restaurante", segment: "Alimentação", summary: "Exemplo do formato de entrega: linha editorial, calendário de conteúdo e acompanhamento de métricas.", services: ["social-media"], demo: true },
-];
+// DEPOIMENTOS. Só depoimentos reais, enviados pelos clientes. Lista vazia => seção mostra o espaço reservado.
 export const testimonials: { name: string; role: string; text: string }[] = [];
 export const why: [string, string][] = [
   ["Estratégia que une as frentes", "Social, tráfego e site trabalhando com uma meta e um plano só — não três serviços soltos puxando pra lados diferentes."],
@@ -33,9 +9,33 @@ export const why: [string, string][] = [
   ["Otimização por dado, não achismo", "Decisões por CPA, ROAS e CTR reais, com ajuste contínuo mês a mês — não por “feeling”."],
 ];
 export const serviceFaq: Record<string, { q: string; a: string }[]> = {
-  "social-media": [{ q: "Quantas postagens por mês?", a: "[DEFINIR PACOTES]" }, { q: "Vocês produzem as imagens?", a: "Sim, conforme o plano contratado." }],
-  "trafego-pago": [{ q: "Qual o investimento mínimo em anúncios?", a: "[DEFINIR]. Varia por segmento e objetivo." }, { q: "Há garantia de resultado?", a: "Não. Nenhuma agência séria promete isso; trabalhamos com metas e otimização contínua." }],
-  websites: [{ q: "Qual o prazo de entrega?", a: "[DEFINIR PRAZOS]" }, { q: "O site fica meu?", a: "Sim. Combinamos domínio e hospedagem em contrato." }],
+  "social-media": [
+    { q: "Quantas postagens por mês?", a: "Varia conforme o plano. Montamos a quantidade ideal no diagnóstico, de acordo com seu objetivo e capacidade de produção." },
+    { q: "Vocês produzem as imagens?", a: "Sim, conforme o plano contratado." },
+    { q: "Quais redes vocês cuidam?", a: "Instagram, Facebook e LinkedIn, conforme onde seu público está. Definimos as prioridades no diagnóstico." },
+    { q: "Eu preciso aparecer em vídeo?", a: "Não necessariamente. A gente trabalha com formatos que funcionam pro seu negócio — e se vídeo com você na frente fizer sentido, a gente te orienta em roteiro e gravação." },
+    { q: "Vocês respondem comentários e mensagens?", a: "Depende do plano — tem pacote que inclui gestão de comunidade (responder comentários e direct). A gente alinha isso no escopo." },
+  ],
+  "trafego-pago": [
+    { q: "Qual o investimento mínimo em anúncios?", a: "Não existe número mágico — depende do seu objetivo, do mercado e da concorrência. Na prática, a gente define junto com você um valor que seja suficiente pra campanha sair da fase de aprendizado e gerar dado confiável, sem desperdiçar verba. Isso faz parte do diagnóstico." },
+    { q: "Há garantia de resultado?", a: "Não. Nenhuma agência séria promete isso; trabalhamos com metas e otimização contínua." },
+    { q: "A verba dos anúncios está inclusa no valor?", a: "Não. A verba vai direto pras plataformas (Meta, Google) e é sempre sua. O que você paga pra Moody é a gestão das campanhas. Assim você tem controle e transparência total do que é investido em mídia." },
+    { q: "Vocês criam os anúncios (imagens e textos)?", a: "Sim. Criativos e copies dos anúncios estão incluídos conforme o plano contratado. Você aprova antes de ir ao ar." },
+    { q: "Preciso ter um site ou landing page pronto?", a: "Ajuda, mas não é obrigatório. Se a sua página de destino estiver fraca, a gente aponta no diagnóstico — e, se fizer sentido, criamos uma landing page focada em conversão." },
+  ],
+  websites: [
+    { q: "Qual o prazo de entrega?", a: "2 a 4 semanas, conforme o escopo." },
+    { q: "O site fica meu?", a: "Sim. Combinamos domínio e hospedagem em contrato." },
+    { q: "Tem manutenção depois que o site vai no ar?", a: "Sim, oferecemos suporte e manutenção conforme o combinado em contrato — pra manter o site rápido, seguro e atualizado." },
+    { q: "Consigo editar o site sozinho depois?", a: "Depende do projeto — dá pra entregar com uma área editável pros conteúdos que você mais atualiza. A gente alinha isso no briefing." },
+    { q: "Vocês escrevem os textos do site?", a: "Sim, a criação de conteúdo das páginas está inclusa — textos pensados pra converter, não só pra preencher espaço." },
+  ],
+};
+// Bloco "Prazo e investimento" de cada serviço.
+export const serviceTerms: Record<string, string> = {
+  "trafego-pago": "Plano mínimo de 3 meses — é o tempo real pra montar a medição, testar hipóteses e a otimização começar a compor resultado. O investimento em gestão varia conforme os objetivos e o escopo de cada cliente e é apresentado na proposta. A verba de anúncios é separada e paga direto às plataformas.",
+  "social-media": "Plano mínimo de 3 meses — tempo necessário pra estruturar a linha editorial, produzir com consistência e a presença começar a gerar resultado. O investimento varia conforme a quantidade de conteúdo e o escopo de cada plano, apresentado na proposta.",
+  websites: "O investimento varia conforme o escopo do projeto (número de páginas, funcionalidades e integrações) e é apresentado na proposta. O prazo médio de entrega é de 2 a 4 semanas, definido no briefing.",
 };
 export const legal = {
   "politica-de-privacidade": { title: "Política de Privacidade", sections: [

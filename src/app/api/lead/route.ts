@@ -4,6 +4,7 @@ const required = ["nome", "empresa", "segmento", "cidade", "whatsapp"];
 const labels: Record<string, string> = {
   nome: "Nome", empresa: "Empresa", segmento: "Segmento", cidade: "Cidade/UF",
   whatsapp: "WhatsApp", servico: "Serviço de interesse", investimento: "Investimento mensal",
+  mensagem: "Sobre o negócio",
 };
 
 // Envia o lead por e-mail via Resend (sem dependências). Retorna null se não configurado.
@@ -45,7 +46,7 @@ export async function POST(req: Request) {
     if (typeof body[k] !== "string" || !body[k].trim() || body[k].length > 200)
       return NextResponse.json({ ok: false, field: k }, { status: 422 });
   const lead: Record<string, string> = {};
-  for (const k of Object.keys(labels)) lead[k] = String(body[k] ?? "").trim().slice(0, 200);
+  for (const k of Object.keys(labels)) lead[k] = String(body[k] ?? "").trim().slice(0, k === "mensagem" ? 1000 : 200);
 
   const results = (await Promise.all([sendEmail(lead), sendWebhook(lead)])).filter((v) => v !== null);
   if (results.length === 0) {

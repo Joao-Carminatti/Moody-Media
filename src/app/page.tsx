@@ -1,20 +1,20 @@
 import Link from "next/link";
-import { site } from "@/config/site";
+import { site, hasEmail } from "@/config/site";
 import { services, process as steps, faq } from "@/data/services";
-import { stats, cases, testimonials, why } from "@/data/content";
+import { stats, testimonials, why } from "@/data/content";
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
 import { Counter } from "@/components/Counter";
-import { Cta } from "@/components/Cta";
-import { CaseCard } from "@/components/CaseCard";
+import { ClosingCta } from "@/components/ClosingCta";
 import { TimelineH } from "@/components/TimelineH";
-
-const h2 = "mt-6 text-3xl font-light leading-[1.1] md:text-5xl";
+import { Faq } from "@/components/Faq";
+import { Avatar } from "@/components/Avatar";
+import { Icon } from "@/components/Icon";
 
 export default function Home() {
   const ld = [
-    { "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, email: site.email },
-    { "@context": "https://schema.org", "@type": "ProfessionalService", name: site.name, description: site.description, url: site.url, areaServed: site.regions },
+    { "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, ...(hasEmail && { email: site.email }) },
+    { "@context": "https://schema.org", "@type": "ProfessionalService", name: site.name, description: site.description, url: site.url, areaServed: "BR" },
   ];
   return (
     <main>
@@ -22,130 +22,143 @@ export default function Home() {
       <Hero />
 
       {stats.length > 0 && (
-        <section className="mx-auto grid max-w-5xl gap-6 border-t border-white/[0.07] px-5 py-16 md:grid-cols-4">
+        <section className="container-x grid gap-6 border-t border-line py-16 md:grid-cols-4">
           {stats.map((s) => <Counter key={s.label} {...s} />)}
         </section>
       )}
 
-      {/* 1. SERVIÇOS: título fixo à esquerda, linhas grandes à direita */}
-      <section id="servicos" className="border-t border-white/[0.07] bg-ink-2/50">
-        <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:py-36 lg:grid-cols-[1fr_1.7fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="eyebrow-g">Serviços</p>
-            <h2 className={h2}>Três frentes. <span className="hl">Uma estratégia.</span></h2>
-            <p className="mt-6 max-w-sm font-light text-muted">Conteúdo, anúncios e site pensados juntos, com as mesmas metas e o mesmo relatório.</p>
+      {/* SERVIÇOS */}
+      <section id="servicos" className="section scroll-mt-20 border-t border-line">
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <h2 className="h2 lg:col-span-7">Três frentes. <span className="hl">Uma estratégia.</span></h2>
+            <p className="lead lg:col-span-5">Conteúdo, anúncios e site pensados juntos, com as mesmas metas e o mesmo relatório.</p>
           </div>
-          <div className="self-start border-b border-white/10">
-            {services.map((s, i) => (
-              <Reveal key={s.slug} delay={i * 0.08}>
-                <Link href={`/servicos/${s.slug}`} className="group block border-t border-white/10 py-10 transition-colors hover:bg-white/[0.03] md:px-4">
-                  <div className="flex items-start justify-between gap-6">
-                    <div>
-                      <span className="label !text-[0.65rem]">0{i + 1}</span>
-                      <h3 className="mt-3 text-4xl font-extralight md:text-5xl">{s.title}</h3>
-                      <p className="mt-4 max-w-md font-light text-muted">{s.for}</p>
-                      <p className="mt-2 text-sm font-light text-white/40">{s.includes.join(" · ")}</p>
+          <Reveal className="mt-14" y={24}>
+            <ul className="panel divide-y divide-line overflow-hidden">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/servicos/${s.slug}`} className="spot group grid gap-5 p-6 transition-colors hover:bg-canvas/70 md:grid-cols-12 md:items-center md:gap-8 md:p-9">
+                    <div className="flex items-center gap-4 md:col-span-4">
+                      <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-line bg-canvas text-ink transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-white"><Icon name={s.slug} className="size-5" /></span>
+                      <h3 className="text-[1.75rem] tracking-[-0.035em] md:text-4xl">{s.title}</h3>
                     </div>
-                    <span aria-hidden="true" className="pt-2 text-3xl font-extralight text-white/40 transition-transform group-hover:translate-x-2 group-hover:text-white">→</span>
+                    <div className="md:col-span-6">
+                      <p className="text-[1.05rem] text-ink">{s.for}</p>
+                      <ul className="mt-3 flex flex-wrap gap-2">{s.includes.map((x) => <li key={x} className="rounded-full border border-line bg-white px-3 py-1 text-[0.82rem] text-muted">{x}</li>)}</ul>
+                    </div>
+                    <span className="hidden justify-self-end md:col-span-2 md:flex" aria-hidden="true">
+                      <span className="grid size-11 place-items-center rounded-full border border-line text-ink transition-all duration-300 group-hover:translate-x-1 group-hover:border-ink"><Icon name="arrow" className="size-4" /></span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* SÓCIOS: quem atende você */}
+      <section className="section border-t border-line bg-white">
+        <div className="container-x grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="h2 lg:sticky lg:top-28">Quem está por trás da {site.name} <span className="hl">e como trabalhamos.</span></h2>
+          </div>
+          <div className="grid gap-5 lg:col-span-8 md:grid-cols-2">
+            {site.partners.map((p, i) => (
+              <Reveal key={p.name} delay={i * 0.08}>
+                <article className="spot flex h-full flex-col rounded-card border border-line bg-canvas p-6 md:p-7">
+                  <div className="flex items-center gap-4">
+                    <Avatar name={p.name} i={i} size="size-14 text-base" />
+                    <div>
+                      <h3 className="text-lg leading-tight tracking-[-0.02em]">{p.name}</h3>
+                      <p className="mt-0.5 text-sm text-muted">{p.role}</p>
+                    </div>
                   </div>
-                </Link>
+                  <p className="mt-5 flex-1 leading-relaxed text-muted">{p.bio.split("\n\n")[0]}</p>
+                  <Link href="/sobre" className="link-line mt-6 inline-flex w-fit items-center gap-1.5 text-sm font-semibold">Conheça os sócios <Icon name="arrow" className="size-3.5" /></Link>
+                </article>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 2. MÉTODO: fundo claro + linha do tempo que se desenha ao rolar */}
-      <section id="metodo" className="scroll-mt-16 bg-[#eceef3] text-ink">
-        <div className="mx-auto max-w-6xl px-5 py-24 md:py-36">
-          <p className="label !text-[#4a4f5e]">Método</p>
-          <h2 className={`${h2} max-w-3xl`}>Do diagnóstico à <span className="text-[#4b5d85]">otimização.</span></h2>
-          <div className="mt-20"><TimelineH steps={steps} light /></div>
+      {/* MÉTODO: faixa escura com linha do tempo desenhada ao rolar */}
+      <section id="metodo" className="on-dark ink-band section scroll-mt-20 relative overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-white/[0.06] blur-3xl" />
+        <div className="container-x relative">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <h2 className="h2 lg:col-span-7">Do diagnóstico à <span className="hl">otimização.</span></h2>
+            <p className="text-lg leading-relaxed text-white/60 lg:col-span-5">{site.tagline}.</p>
+          </div>
+          <div className="mt-16 md:mt-20"><TimelineH steps={steps} dark /></div>
         </div>
       </section>
 
-      {/* 3. DIFERENCIAIS: numerais grandes ao fundo, título fixo à esquerda */}
-      <section className="border-t border-white/[0.07]">
-        <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:py-36 lg:grid-cols-[1fr_1.7fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="eyebrow-g">Por que nós</p>
-            <h2 className={h2}>O que nos <span className="hl">diferencia.</span></h2>
+      {/* DIFERENCIAIS */}
+      <section className="section">
+        <div className="container-x">
+          <h2 className="h2 max-w-3xl">O que nos <span className="hl">diferencia.</span></h2>
+          <Reveal className="mt-14" y={24}>
+          <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-2">
+            {why.map(([t, d]) => (
+              <div key={t} className="spot h-full bg-white p-7 md:p-10">
+                <h3 className="text-xl tracking-[-0.025em] md:text-2xl">{t}</h3>
+                <p className="mt-3 max-w-md leading-relaxed text-muted">{d}</p>
+              </div>
+            ))}
           </div>
-          <ul className="grid gap-12 self-start">
-            {why.map(([t, d], i) => (
-              <li key={t} className="relative min-h-[9rem] list-none">
-                <span aria-hidden="true" className="pointer-events-none absolute -top-8 left-0 select-none font-display text-[9rem] font-extralight leading-none text-brand/[0.12] md:text-[12rem]">0{i + 1}</span>
-                <Reveal delay={0.05}>
-                  <div className="relative pt-10">
-                    <h3 className="text-2xl font-light">{t}</h3>
-                    <p className="mt-3 max-w-md font-light text-muted">{d}</p>
-                  </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* DEPOIMENTOS: só depoimentos reais (src/data/content.ts → testimonials) */}
+      <section id="depoimentos" className="section scroll-mt-20 border-t border-line bg-white">
+        <div className="container-x">
+          <h2 className="h2 max-w-3xl">O que dizem <span className="hl">os clientes.</span></h2>
+          {testimonials.length > 0 ? (
+            <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {testimonials.map((t, i) => (
+                <Reveal key={t.name} delay={i * 0.08} className="h-full">
+                  <figure className="panel spot flex h-full flex-col p-7 md:p-8">
+                    <blockquote className="flex-1 text-lg leading-relaxed text-ink">“{t.text}”</blockquote>
+                    <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
+                      <Avatar name={t.name} i={i} />
+                      <span><span className="block font-semibold leading-tight">{t.name}</span><span className="mt-0.5 block text-sm text-muted">{t.role}</span></span>
+                    </figcaption>
+                  </figure>
                 </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 4. PORTFÓLIO */}
-      {cases.length > 0 && (
-        <section className="border-t border-white/[0.07]">
-          <div className="mx-auto max-w-5xl px-5 py-24 text-center md:py-36">
-            <p className="eyebrow-g">Portfólio</p>
-            <h2 className={`${h2} mx-auto max-w-3xl`}>Nosso trabalho <span className="hl">em prática.</span></h2>
-            <div className="mt-16 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-              {cases.slice(0, 3).map((c, i) => <Reveal key={c.slug} delay={i * 0.08}><CaseCard c={c} /></Reveal>)}
+              ))}
             </div>
-            <Link href="/portfolio" className="btn btn-ghost mt-14">Ver todos os projetos →</Link>
-          </div>
-        </section>
-      )}
-
-      {testimonials.length > 0 && (
-        <section className="mx-auto max-w-5xl px-5 pb-24 text-center md:pb-36">
-          <p className="eyebrow-g">Depoimentos</p>
-          <h2 className={`${h2} mx-auto max-w-3xl`}>O que dizem os clientes</h2>
-          <div className="mt-14 grid gap-8 text-left md:grid-cols-2">
-            {testimonials.map((t) => (
-              <blockquote key={t.name} className="border-l border-white/25 pl-6">
-                <p className="text-xl font-light">{t.text}</p>
-                <footer className="mt-3 text-sm text-muted">{t.name}, {t.role}</footer>
-              </blockquote>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* 6. FAQ: título à esquerda, perguntas à direita */}
-      <section className="border-t border-white/[0.07] bg-ink-2/50">
-        <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:py-36 lg:grid-cols-[1fr_1.7fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="eyebrow-g">Dúvidas</p>
-            <h2 className={h2}>Antes de você <span className="hl">perguntar.</span></h2>
-          </div>
-          <div className="self-start border-b border-white/10">
-            {faq.map((f) => (
-              <details key={f.q} className="group border-t border-white/10">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-lg font-light [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <span aria-hidden="true" className="text-2xl font-extralight leading-none text-white/50 transition-transform group-open:rotate-45">+</span>
-                </summary>
-                <p className="pb-6 font-light text-muted">{f.a}</p>
-              </details>
-            ))}
-          </div>
+          ) : (
+            <div className="mt-14 rounded-card border border-dashed border-line-strong bg-canvas px-6 py-14 text-center md:py-20">
+              <p className="mx-auto max-w-md text-muted">Em breve, os depoimentos dos nossos clientes aparecem aqui.</p>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* 7. CTA FINAL: quase tela cheia */}
-      <section className="glow relative flex min-h-[85svh] flex-col items-center justify-center border-t border-white/[0.07] px-5 py-28 text-center">
-        <p className="eyebrow-g">Próximo passo</p>
-        <h2 className="mx-auto mt-8 max-w-5xl text-[clamp(2.8rem,8vw,7rem)] font-extralight leading-[1.03]">
-          Vamos descobrir a sua <span className="hl">oportunidade?</span>
-        </h2>
-        <p className="mx-auto mt-8 max-w-xl text-lg font-light text-muted">Peça um diagnóstico gratuito e saia com um plano claro, sem compromisso.</p>
-        <div className="mt-12"><Cta href="/contato" id="cta_final">Agendar diagnóstico gratuito <span aria-hidden="true">→</span></Cta></div>
+      {/* FAQ */}
+      <section className="section border-t border-line">
+        <div className="container-x grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <h2 className="h2">Antes de você <span className="hl">perguntar.</span></h2>
+              <p className="mt-6 text-muted">Prefere falar direto? <Link href="/contato" className="link-line font-semibold text-ink">Fale com a gente</Link>.</p>
+            </div>
+          </div>
+          <div className="lg:col-span-8"><Faq items={faq} /></div>
+        </div>
       </section>
+
+      {/* CTA FINAL */}
+      <ClosingCta title="Vamos descobrir a sua" em="oportunidade?" lead="Peça um diagnóstico gratuito e saia com um plano claro, sem compromisso." id="cta_final">
+        <div className="mt-10 flex items-center justify-center gap-3 text-sm text-white/65">
+          <span className="flex -space-x-1">{site.partners.map((p, i) => <Avatar key={p.name} name={p.name} i={i} size="size-8 text-[0.7rem] !ring-ink" />)}</span>
+          Gratuito · sem compromisso · direto com os sócios
+        </div>
+      </ClosingCta>
     </main>
   );
 }

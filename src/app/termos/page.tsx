@@ -7,8 +7,8 @@ export default function Page() {
   return (
     <main>
       <PageHeader eyebrow="Legal" title={d.title} lead="Texto-base: revisar com assessoria jurídica antes de publicar." />
-      <div className="mx-auto max-w-3xl px-5 py-16">
-        {d.sections.map(([t, x]) => <section key={t} className="border-t border-white/10 py-8"><h2 className="text-xl font-light">{t}</h2><p className="mt-2 text-muted">{x}</p></section>)}
+      <div className="container-x max-w-3xl py-16">
+        {d.sections.map(([t, x]) => <section key={t} className="border-t border-line py-8"><h2 className="text-xl tracking-[-0.025em]">{t}</h2><p className="mt-2 max-w-[68ch] leading-relaxed text-muted">{x}</p></section>)}
       </div>
     </main>
   );

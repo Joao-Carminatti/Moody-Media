@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T19:29:13+00:00",
+  "title": "Design System: Moody Media",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f6f7f9",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#0c0e13",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232529",
+          "#404247",
+          "#5f6167",
+          "#808289",
+          "#a3a5ab",
+          "#c7c9ce",
+          "#edeef2"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Night Ink 2",
+        "canonical": "#161a22",
+        "tonalRamp": [
+          "#090b0f",
+          "#22252a",
+          "#3e4249",
+          "#5d616a",
+          "#7e828c",
+          "#a1a5ae",
+          "#c6c9d0",
+          "#eceef4"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Night Ink 3",
+        "canonical": "#262b36",
+        "tonalRamp": [
+          "#090b10",
+          "#22252c",
+          "#3e424b",
+          "#5c616d",
+          "#7d828f",
+          "#a0a5b0",
+          "#c5c9d2",
+          "#ebeef6"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e3e6eb",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242527",
+          "#404245",
+          "#5f6165",
+          "#808287",
+          "#a3a5a9",
+          "#c7c9cc",
+          "#edeef1"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Firm Hairline",
+        "canonical": "#cfd4dc",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232529",
+          "#3f4247",
+          "#5d6168",
+          "#7e8389",
+          "#a1a5ab",
+          "#c6c9ce",
+          "#eceff3"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#5b6472",
+        "tonalRamp": [
+          "#080b10",
+          "#20252d",
+          "#3c424d",
+          "#59626f",
+          "#7a8391",
+          "#9ea6b2",
+          "#c3cad4",
+          "#eaeff7"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Fog",
+        "canonical": "#8a93a1",
+        "tonalRamp": [
+          "#080b10",
+          "#21252c",
+          "#3c424c",
+          "#5a626e",
+          "#7b8390",
+          "#9ea6b1",
+          "#c3cad3",
+          "#eaeff6"
+        ]
+      },
+      "brand": {
+        "role": "primary",
+        "displayName": "Diagnosis Green",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "#001200",
+          "#00300a",
+          "#005120",
+          "#147437",
+          "#409758",
+          "#72b881",
+          "#a0daab",
+          "#cffcd7"
+        ]
+      },
+      "brand-hover": {
+        "role": "primary",
+        "displayName": "Deep Diagnosis Green",
+        "canonical": "#116a32",
+        "tonalRamp": [
+          "#001101",
+          "#002f0f",
+          "#114f26",
+          "#28723e",
+          "#4c955e",
+          "#7ab686",
+          "#a6d8b0",
+          "#d4fada"
+        ]
+      },
+      "brand-soft": {
+        "role": "primary",
+        "displayName": "Green Mist",
+        "canonical": "#e8f5ec",
+        "tonalRamp": [
+          "#080c0a",
+          "#212723",
+          "#3c443f",
+          "#5a645d",
+          "#7b857e",
+          "#9ea8a1",
+          "#c3cbc6",
+          "#eaf0ec"
+        ]
+      },
+      "live": {
+        "role": "primary",
+        "displayName": "Presence Green",
+        "canonical": "#22c55e",
+        "tonalRamp": [
+          "#001400",
+          "#003300",
+          "#005505",
+          "#007a1c",
+          "#009e41",
+          "#55bf70",
+          "#8de09e",
+          "#c2ffcd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero H1 only; closing call and inner-page H1 use sibling clamps."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s, with the toned tail."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, step and differentiator headings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Slate paragraph under a heading; 1.25rem from md."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy, relaxed leading, 68ch max for answers."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, footer column titles, panel captions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel",
+        "value": "0 1px 2px rgba(12,14,19,0.04), 0 8px 24px -12px rgba(12,14,19,0.12)",
+        "purpose": "Every resting panel."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 4px rgba(12,14,19,0.05), 0 18px 40px -18px rgba(12,14,19,0.22)",
+        "purpose": "Hero partners panel, mobile menu, cookie bar, case hover."
+      },
+      {
+        "name": "header-condensed",
+        "value": "0 8px 30px -12px rgba(12,14,19,0.18)",
+        "purpose": "Header shell after scrolling 8px, with white 80% and backdrop blur."
+      },
+      {
+        "name": "action-glow",
+        "value": "0 1px 0 rgba(255,255,255,.18) inset, 0 6px 18px -8px rgba(21,128,61,0.6)",
+        "purpose": "Diagnosis button only; widens to 0 10px 24px -10px at 70% on hover."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 4px rgba(12,14,19,0.08)",
+        "purpose": "Focused form fields, with ink border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing for entrances, hover nudges and the header condense."
+      },
+      {
+        "name": "rise",
+        "value": "0.6s ease-out-expo; translateY(12px) + blur(3px) to rest; stagger 50ms",
+        "purpose": "The one orchestrated hero entrance."
+      },
+      {
+        "name": "fadeup",
+        "value": "0.28s ease-out-expo; translateY(-6px) scale(.98)",
+        "purpose": "Mobile menu and cookie bar appearance."
+      },
+      {
+        "name": "header-condense",
+        "value": "500ms ease-out-expo",
+        "purpose": "Header gains fill, border, blur and shadow past 8px of scroll."
+      },
+      {
+        "name": "spotlight",
+        "value": "opacity 0.4s; 260px radial at pointer",
+        "purpose": "Pointer-tracked edge on panels and service rows."
+      },
+      {
+        "name": "timeline-draw",
+        "value": "spring stiffness 90, damping 24, mass 0.6",
+        "purpose": "Method line drawn by scroll."
+      },
+      {
+        "name": "live-pulse",
+        "value": "2.4s ease-out infinite, 7px ring",
+        "purpose": "Presence dot in the partners panel."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition none",
+        "purpose": "Everything off under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Diagnosis Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one green action: books the free diagnosis. Header, hero, form, closing call.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Agendar diagnóstico gratuito <svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:2.875rem;padding:.75rem 1.375rem;border-radius:999px;font-weight:600;font-size:.95rem;line-height:1.2;text-decoration:none;white-space:nowrap;font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;transition:background-color .2s,box-shadow .3s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1)}.ds-btn .ds-arrow{width:1rem;height:1rem;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-btn:hover .ds-arrow{transform:translateX(3px)}.ds-btn:active{transform:translateY(1px) scale(.99)}.ds-btn:focus-visible{outline:2px solid #0c0e13;outline-offset:3px}.ds-btn-primary{background:#15803d;color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 6px 18px -8px rgba(21,128,61,.6)}.ds-btn-primary:hover{background:#116a32;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 24px -10px rgba(21,128,61,.7)}"
+    },
+    {
+      "name": "Dark Button",
+      "kind": "button",
+      "refersTo": "button-dark",
+      "description": "Ink pill for the secondary contact action (WhatsApp).",
+      "html": "<a class=\"ds-btn-dark\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z\"/></svg>WhatsApp</a>",
+      "css": ".ds-btn-dark{display:inline-flex;align-items:center;gap:.5rem;min-height:2.875rem;padding:.75rem 1.375rem;border-radius:999px;background:#0c0e13;color:#fff;font-weight:600;font-size:.95rem;text-decoration:none;font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;transition:background-color .2s}.ds-btn-dark svg{width:1rem;height:1rem}.ds-btn-dark:hover{background:#262b36}.ds-btn-dark:focus-visible{outline:2px solid #0c0e13;outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "White pill with firm hairline, for tertiary routes.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Quem está por trás</a>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;min-height:2.875rem;padding:.75rem 1.375rem;border-radius:999px;border:1px solid #cfd4dc;background:#fff;color:#0c0e13;font-weight:600;font-size:.95rem;text-decoration:none;font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;transition:border-color .2s}.ds-btn-outline:hover{border-color:#0c0e13}.ds-btn-outline:focus-visible{outline:2px solid #0c0e13;outline-offset:3px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Lead form field: firm hairline, ink focus halo, green caret.",
+      "html": "<label class=\"ds-field\"><span>Empresa</span><input class=\"ds-input\" placeholder=\"Nome da empresa\"></label>",
+      "css": ".ds-field{display:block;font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;color:#0c0e13}.ds-field span{display:block;font-size:.875rem;font-weight:600}.ds-input{margin-top:.5rem;display:block;width:100%;min-height:3rem;padding:.75rem .875rem;border:1px solid #cfd4dc;border-radius:.75rem;background:#fff;color:#0c0e13;font:inherit;caret-color:#15803d;box-shadow:0 1px 2px rgba(12,14,19,.04);transition:border-color .2s,box-shadow .2s}.ds-input::placeholder{color:#8a93a1}.ds-input:hover{border-color:rgba(12,14,19,.4)}.ds-input:focus{outline:none;border-color:#0c0e13;box-shadow:0 0 0 4px rgba(12,14,19,.08)}"
+    },
+    {
+      "name": "Header Shell",
+      "kind": "nav",
+      "description": "Floating header in its condensed (scrolled) state: blurred white bar, slate pill links, green action.",
+      "html": "<header class=\"ds-nav\"><strong>Moody Media</strong><nav><a href=\"#\">Tráfego Pago</a><a href=\"#\">Social Media</a><a href=\"#\">Websites</a><a href=\"#\">Portfólio</a></nav><a class=\"ds-nav-cta\" href=\"#\">Diagnóstico gratuito</a></header>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem .75rem .5rem 1rem;border:1px solid #e3e6eb;border-radius:1rem;background:rgba(255,255,255,.8);backdrop-filter:blur(24px);box-shadow:0 8px 30px -12px rgba(12,14,19,.18);font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;color:#0c0e13}.ds-nav nav{display:flex;gap:.25rem}.ds-nav nav a{padding:.5rem .875rem;border-radius:999px;color:#5b6472;font-size:.92rem;text-decoration:none;transition:background-color .2s,color .2s}.ds-nav nav a:hover{background:rgba(12,14,19,.05);color:#0c0e13}.ds-nav a:focus-visible{outline:2px solid #0c0e13;outline-offset:3px}.ds-nav-cta{min-height:2.5rem;display:inline-flex;align-items:center;padding:0 1rem;border-radius:999px;background:#15803d;color:#fff;font-weight:600;font-size:.875rem;text-decoration:none}.ds-nav-cta:hover{background:#116a32}"
+    },
+    {
+      "name": "Tag Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Static service tag; the solid ink variant marks demonstration cases.",
+      "html": "<span class=\"ds-chip\">Gestão de anúncios</span> <span class=\"ds-chip ds-chip-demo\">Demonstração</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;padding:.25rem .75rem;border:1px solid #e3e6eb;border-radius:999px;background:#fff;color:#5b6472;font-size:.82rem;font-weight:500;font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;}.ds-chip-demo{background:#0c0e13;border-color:#0c0e13;color:#fff;font-size:.75rem}"
+    },
+    {
+      "name": "Spotlight Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Hairline panel with Panel shadow and the pointer-tracked spotlight edge (signature).",
+      "html": "<article class=\"ds-panel\"><h3>Medição desde o primeiro dia</h3><p>GTM, GA4 e conversões configurados nas suas próprias contas.</p></article>",
+      "css": ".ds-panel{position:relative;isolation:isolate;max-width:26rem;padding:1.75rem;border:1px solid #e3e6eb;border-radius:.875rem;background:#fff;box-shadow:0 1px 2px rgba(12,14,19,.04),0 8px 24px -12px rgba(12,14,19,.12);font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;color:#0c0e13;transition:box-shadow .4s}.ds-panel::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at 30% 0%,rgba(12,14,19,.35),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}.ds-panel:hover::before{opacity:1}.ds-panel h3{margin:0;font-size:1.25rem;font-weight:600;letter-spacing:-.025em}.ds-panel p{margin:.75rem 0 0;color:#5b6472;line-height:1.625}"
+    },
+    {
+      "name": "Toned Headline",
+      "kind": "custom",
+      "description": "Section headline with the toned tail; the emphasis is slate at the same weight.",
+      "html": "<h2 class=\"ds-h2\">Três frentes. <span>Uma estratégia.</span></h2>",
+      "css": ".ds-h2{margin:0;font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;font-size:clamp(2rem,4.2vw,3.25rem);font-weight:600;line-height:1.05;letter-spacing:-.035em;color:#0c0e13}.ds-h2 span{color:#5b6472}"
+    },
+    {
+      "name": "Ink Band",
+      "kind": "custom",
+      "refersTo": "ink-band",
+      "description": "Full-bleed dark band for the method and closing call, with neutral top glow.",
+      "html": "<section class=\"ds-band\"><h2>Vamos medir o seu <span>crescimento?</span></h2><p>Uma conversa com os sócios, sem compromisso.</p></section>",
+      "css": ".ds-band{position:relative;overflow:hidden;padding:4rem 1.5rem;background:#0c0e13;color:#fff;text-align:center;font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;}.ds-band::before{content:'';position:absolute;top:-10rem;left:50%;width:40rem;height:20rem;transform:translateX(-50%);border-radius:999px;background:rgba(255,255,255,.06);filter:blur(64px)}.ds-band h2{position:relative;margin:0;font-size:clamp(2rem,5vw,3.5rem);font-weight:600;line-height:.98;letter-spacing:-.045em}.ds-band h2 span{color:rgba(255,255,255,.55)}.ds-band p{position:relative;margin:1.25rem auto 0;max-width:32rem;color:rgba(255,255,255,.65);font-size:1.125rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Measured Desk",
+    "overview": "A light, precise working surface: cool near-white ground, white panels outlined by hairlines, ink type set tight, and almost no color. The craft bar is Linear and Vercel, which here means restraint over ornament: depth from a 1px border plus a soft offset shadow, motion that is orchestrated once in the hero and quiet everywhere else, and a single green that only ever means \"book the diagnosis.\"\n\nDensity is calm and generous. Sections breathe (80px, 120px from tablet up), copy stays in narrow measures, and the page alternates canvas, white, and a deep ink band that carries the method and the closing call into the footer. Headlines carry their emphasis by tone, not by weight or a second face: the tail of a headline drops to slate.\n\nThis is the canon direction chosen by the owners over unconventional directions. It refuses the dark-neon tech-agency look and the stock template of icon-card grids and gradient blobs.",
+    "keyCharacteristics": [
+      "Cool near-white canvas with white hairline panels; ink bands for the method, closing call and footer.",
+      "One green, reserved for the diagnosis action.",
+      "One sans family (Hanken Grotesk), semibold headings, tight negative tracking, tabular numerals.",
+      "Pill buttons, 14px panels, monogram avatars, drawn stroke SVG icons.",
+      "Pointer-tracked spotlight border on panels and service rows; scroll-drawn method line."
+    ],
+    "rules": [
+      {
+        "name": "The One Green Rule",
+        "body": "Green means \"book the diagnosis.\" It never decorates, never highlights a word, never fills an icon. If an element is not the diagnosis action (or its success state), it is ink or slate.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Band Rule",
+        "body": "Dark surfaces are full-bleed Night Ink bands, not dark cards. On them, text drops to white at 60-65% for secondary copy and borders go white at 10%.",
+        "section": "colors"
+      },
+      {
+        "name": "The Toned Tail Rule",
+        "body": "Heading emphasis is a tonal shift, not a style shift: the last clause turns slate (white at 55% on ink), same weight, same face. No italics, no serif, no color.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Numbers that count or sequence (timeline steps, counters) are tabular.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline First Rule",
+        "body": "Edges come from a 1px border; the shadow only lifts. Never a shadow without a border on a light surface.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep green for the diagnosis action and its success state only.",
+      "**Do** give every light-surface container a 1px Hairline border and, if it lifts, the Panel shadow.",
+      "**Do** carry emphasis in headings with the toned tail (slate, or white 55% on ink).",
+      "**Do** use pills for actions and tags, 14px for containers, 12px for fields and inner cards.",
+      "**Do** draw icons as 24px-grid stroke SVGs at width 2 with round caps.",
+      "**Do** put dark content in full-bleed ink bands, with white 60-65% secondary text.",
+      "**Do** label demonstration cases with the ink Demonstração pill."
+    ],
+    "donts": [
+      "**Don't** use green for highlights, icons, borders or decoration.",
+      "**Don't** add kicker or eyebrow labels above headings; page context lives in the breadcrumb.",
+      "**Don't** introduce a second typeface, italics or serif accents for emphasis.",
+      "**Don't** build icon-card grids or colored gradient blobs, or turn dark sections into neon tech styling; the only atmosphere is the neutral top light.",
+      "**Don't** use hard or black shadows; shadows are cool ink at low alpha.",
+      "**Don't** set running text in Fog (faint); it is for placeholders and inert marks."
+    ]
+  }
+}

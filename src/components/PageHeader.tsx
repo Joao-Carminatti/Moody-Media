@@ -1,11 +1,15 @@
+import Link from "next/link";
 import { Reveal } from "./Reveal";
-export function PageHeader({ eyebrow, title, em, lead }: { eyebrow: string; title: string; em?: string; lead?: string }) {
+// O "eyebrow" fica como trilha de navegação discreta, não como rótulo acima do título.
+export function PageHeader({ eyebrow, title, em, lead, children }: { eyebrow?: string; title: string; em?: string; lead?: string; children?: React.ReactNode }) {
   return (
-    <section className="glow relative border-b border-white/[0.07]">
-      <div className="mx-auto max-w-4xl px-5 pb-16 pt-20 text-center md:pb-24 md:pt-28">
-        <Reveal><p className="eyebrow-g">{eyebrow}</p></Reveal>
-        <Reveal delay={0.08}><h1 className="mt-6 text-[clamp(2.2rem,5.5vw,4rem)] font-extralight leading-[1.08]">{title}{em && <> <span className="hl">{em}</span></>}</h1></Reveal>
-        {lead && <Reveal delay={0.16}><p className="mx-auto mt-7 max-w-2xl text-lg font-light text-muted">{lead}</p></Reveal>}
+    <section className="relative isolate overflow-hidden border-b border-line">
+      <div aria-hidden="true" className="grid-fade absolute inset-0 -z-10 opacity-60" />
+      <div className="container-x pb-16 pt-12 md:pb-24 md:pt-20">
+        {eyebrow && <nav aria-label="Trilha" className="text-sm text-muted"><Link href="/" className="link-line">Início</Link> <span aria-hidden="true" className="px-1.5 text-faint">/</span> <span className="text-ink">{eyebrow}</span></nav>}
+        <Reveal delay={0.04}><h1 className="mt-8 max-w-4xl text-[clamp(2.4rem,6vw,4.5rem)] leading-[1] tracking-[-0.04em]">{title}{em && <> <span className="hl">{em}</span></>}</h1></Reveal>
+        {lead && <Reveal delay={0.1}><p className="lead mt-7 max-w-2xl">{lead}</p></Reveal>}
+        {children}
       </div>
     </section>
   );

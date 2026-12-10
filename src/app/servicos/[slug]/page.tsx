@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { site } from "@/config/site";
+import { site, serviceWhatsapp, ctaLabel } from "@/config/site";
 import { services } from "@/data/services";
-import { serviceFaq } from "@/data/content";
+import { serviceFaq, serviceTerms } from "@/data/content";
 import { Cta } from "@/components/Cta";
 import { Reveal } from "@/components/Reveal";
 import { TimelineH } from "@/components/TimelineH";
+import { Faq } from "@/components/Faq";
+import { Icon } from "@/components/Icon";
+import { PageHeader } from "@/components/PageHeader";
+import { ClosingCta } from "@/components/ClosingCta";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => services.map((s) => ({ slug: s.slug }));
@@ -17,71 +21,44 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   return s ? { title: s.title, description: `${s.title}: ${s.for} ${s.result}`, alternates: { canonical: `/servicos/${s.slug}` } } : {};
 }
 
-const h2 = "mt-6 text-3xl font-light leading-[1.1] md:text-5xl";
-
 export default async function Service({ params }: P) {
   const { slug } = await params;
-  const idx = services.findIndex((x) => x.slug === slug);
-  const s = services[idx];
+  const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
   const others = services.filter((x) => x.slug !== s.slug);
   const faqs = serviceFaq[s.slug] ?? [];
-  const ld = { "@context": "https://schema.org", "@type": "Service", name: s.title, description: s.intro, provider: { "@type": "ProfessionalService", name: site.name, url: site.url }, areaServed: site.regions };
+  const ld = { "@context": "https://schema.org", "@type": "Service", name: s.title, description: s.intro, provider: { "@type": "ProfessionalService", name: site.name, url: site.url }, areaServed: "BR" };
+  const wa = serviceWhatsapp(s.slug);
 
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
 
-      {/* 1. HERO: centralizado */}
-      <section className="glow relative">
-        <div className="mx-auto max-w-4xl px-5 pb-20 pt-16 text-center md:pb-28 md:pt-24">
-          <nav aria-label="Trilha" className="label !text-[0.65rem]"><Link href="/" className="link-line">Início</Link> / Serviços / <span className="text-white">{s.title}</span></nav>
-          <Reveal><p className="label mt-12">Serviço 0{idx + 1}</p></Reveal>
-          <Reveal delay={0.08}><h1 className="mt-6 text-[clamp(2.3rem,5.8vw,4.5rem)] font-extralight leading-[1.07]">{s.headline} <span className="hl">{s.em}</span></h1></Reveal>
-          <Reveal delay={0.16}><p className="mx-auto mt-8 max-w-2xl text-lg font-light text-white/70 md:text-xl">{s.intro}</p></Reveal>
-          <Reveal delay={0.24}><div className="mt-11 flex flex-wrap items-center justify-center gap-x-9 gap-y-5"><Cta href="/contato" id={`servico_${s.slug}`}>Solicitar diagnóstico gratuito <span aria-hidden="true">→</span></Cta><Cta href="#entregaveis" id={`servico_${s.slug}_entregaveis`} variant="ghost">Ver entregáveis</Cta></div></Reveal>
-          <dl className="mx-auto mt-16 grid max-w-3xl gap-6 border-t border-white/10 pt-8 text-left sm:grid-cols-3">
-            <div><dt className="label !text-[0.65rem]">Para quem é</dt><dd className="mt-2 text-sm font-light text-white/85">{s.for}</dd></div>
-            <div><dt className="label !text-[0.65rem]">O que você leva</dt><dd className="mt-2 text-sm font-light text-white/85">{s.result}</dd></div>
-            <div><dt className="label !text-[0.65rem]">Prazo e investimento</dt><dd className="mt-2 text-sm font-light text-white/85">[DEFINIR]. Apresentados na proposta.</dd></div>
-          </dl>
-        </div>
-      </section>
-
-      {/* 2. PROBLEMAS: frase grande à esquerda, lista pequena à direita */}
-      <section className="border-t border-white/[0.07]">
-        <div className="mx-auto grid max-w-6xl gap-16 px-5 py-24 md:py-40 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-          <div>
-            <p className="eyebrow-g">Quando faz sentido</p>
-            <h2 className="mt-8 text-[clamp(2.2rem,5.4vw,4.5rem)] font-extralight leading-[1.07]">Problemas que costumamos <span className="hl">resolver.</span></h2>
+      <PageHeader eyebrow={s.title} title={s.headline} em={s.em} lead={s.intro}>
+        <Reveal delay={0.16}>
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Cta href={wa} id={`servico_${s.slug}`} className="!min-h-12 !px-6 !text-base">{ctaLabel}</Cta>
+            <Cta href="#entregaveis" id={`servico_${s.slug}_entregaveis`} variant="ghost">Ver entregáveis</Cta>
           </div>
-          <ul className="grid gap-7">
+        </Reveal>
+        <dl className="panel mt-14 grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="p-5 md:p-6"><dt className="text-sm text-muted">Para quem é</dt><dd className="mt-1.5 font-medium">{s.for}</dd></div>
+          <div className="p-5 md:p-6"><dt className="text-sm text-muted">O que você leva</dt><dd className="mt-1.5 font-medium">{s.result}</dd></div>
+          <div className="p-5 md:p-6"><dt className="text-sm text-muted">Prazo e investimento</dt><dd className="mt-1.5 text-[0.95rem] leading-relaxed text-ink/85">{serviceTerms[s.slug]}</dd></div>
+        </dl>
+      </PageHeader>
+
+      {/* PROBLEMAS */}
+      <section className="section">
+        <div className="container-x grid gap-12 lg:grid-cols-12">
+          <h2 className="h2 lg:col-span-5">Problemas que costumamos <span className="hl">resolver.</span></h2>
+          <ul className="grid gap-4 lg:col-span-7">
             {s.pains.map(([t, d], i) => (
-              <li key={t} className="list-none">
-                <Reveal delay={i * 0.08}>
-                  <div className="border-l border-white/20 pl-5"><h3 className="text-lg font-normal">{t}</h3><p className="mt-1 text-sm font-light text-muted">{d}</p></div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 3. ENTREGÁVEIS: título fixo à esquerda, lista à direita */}
-      <section id="entregaveis" className="scroll-mt-16 border-t border-white/[0.07] bg-ink-2/50">
-        <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:py-36 lg:grid-cols-[1fr_1.7fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="eyebrow-g">Entregáveis</p>
-            <h2 className={h2}>O que está <span className="hl">incluído.</span></h2>
-            {s.note && <p className="mt-8 max-w-sm border-l border-white/25 pl-5 text-sm font-light text-white/65">{s.note}</p>}
-          </div>
-          <ul className="self-start border-b border-white/10">
-            {s.deliverables.map(([t, d], i) => (
-              <li key={t} className="list-none">
-                <Reveal delay={0.04}>
-                  <div className="grid gap-2 border-t border-white/10 py-8 md:grid-cols-[3.5rem_1fr]">
-                    <span className="label pt-1.5">0{i + 1}</span>
-                    <div><h3 className="text-2xl font-light">{t}</h3><p className="mt-2 max-w-lg font-light text-muted">{d}</p></div>
+              <li key={t}>
+                <Reveal delay={i * 0.06}>
+                  <div className="panel spot flex gap-4 p-5 md:p-6">
+                    <span aria-hidden="true" className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border border-line text-muted"><Icon name="plus" className="size-3.5 rotate-45" /></span>
+                    <div><h3 className="text-lg tracking-[-0.02em]">{t}</h3><p className="mt-1 leading-relaxed text-muted">{d}</p></div>
                   </div>
                 </Reveal>
               </li>
@@ -90,76 +67,82 @@ export default async function Service({ params }: P) {
         </div>
       </section>
 
-      {/* 4. COMO FUNCIONA: fundo claro + linha do tempo que se desenha ao rolar */}
-      <section className="border-t border-white/[0.07] bg-[#eceef3] text-ink">
-        <div className="mx-auto max-w-6xl px-5 py-24 md:py-36">
-          <p className="label !text-[#4a4f5e]">Como funciona</p>
-          <h2 className={`${h2} max-w-3xl`}>Do primeiro contato ao <span className="text-[#4b5d85]">relatório.</span></h2>
-          <div className="mt-20"><TimelineH steps={s.steps} light /></div>
+      {/* ENTREGÁVEIS */}
+      <section id="entregaveis" className="section scroll-mt-20 border-t border-line bg-white">
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <h2 className="h2 lg:col-span-7">O que está <span className="hl">incluído.</span></h2>
+            {s.note && <p className="rounded-card border border-line bg-canvas p-5 text-sm leading-relaxed text-muted lg:col-span-5">{s.note}</p>}
+          </div>
+          <Reveal className="mt-14" y={24}>
+          <ul className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {s.deliverables.map(([t, d]) => (
+              <li key={t} className="bg-white">
+                <div>
+                  <div className="spot h-full p-6 md:p-8">
+                    <h3 className="text-lg tracking-[-0.02em]">{t}</h3>
+                    <p className="mt-2 leading-relaxed text-muted">{d}</p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          </Reveal>
         </div>
       </section>
 
-      {/* 5. COMO MEDIMOS: numerais grandes ao fundo, título fixo à esquerda */}
-      <section className="border-t border-white/[0.07]">
-        <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:py-36 lg:grid-cols-[1fr_1.7fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="eyebrow-g">Como medimos</p>
-            <h2 className={h2}>Indicadores no seu <span className="hl">relatório.</span></h2>
-          </div>
-          <ul className="grid gap-10 self-start">
-            {s.metrics.map((x, i) => (
-              <li key={x} className="relative min-h-[7rem] list-none">
-                <span aria-hidden="true" className="pointer-events-none absolute -top-6 left-0 select-none font-display text-[8rem] font-extralight leading-none text-brand/[0.12] md:text-[10rem]">0{i + 1}</span>
-                <Reveal delay={0.05}><div className="relative pt-9"><p className="max-w-md text-2xl font-light">{x}</p></div></Reveal>
+      {/* COMO FUNCIONA */}
+      <section className="on-dark ink-band section">
+        <div className="container-x">
+          <h2 className="h2 max-w-3xl">Do primeiro contato ao <span className="hl">relatório.</span></h2>
+          <div className="mt-16 md:mt-20"><TimelineH steps={s.steps} dark /></div>
+        </div>
+      </section>
+
+      {/* COMO MEDIMOS */}
+      <section className="section">
+        <div className="container-x grid gap-12 lg:grid-cols-12">
+          <h2 className="h2 lg:col-span-5">Indicadores no seu <span className="hl">relatório.</span></h2>
+          <ul className="panel divide-y divide-line lg:col-span-7">
+            {s.metrics.map((x) => (
+              <li key={x} className="flex items-center gap-4 p-5 md:px-7">
+                <Icon name="trafego-pago" className="size-5 shrink-0 text-muted" />
+                <span className="text-[1.05rem] font-medium">{x}</span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* 6. FAQ: título à esquerda, perguntas à direita */}
       {faqs.length > 0 && (
-        <section className="border-t border-white/[0.07] bg-ink-2/50">
-          <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 md:py-36 lg:grid-cols-[1fr_1.7fr]">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <p className="eyebrow-g">Dúvidas</p>
-              <h2 className={h2}>Perguntas sobre <span className="hl">{s.title.toLowerCase()}.</span></h2>
-            </div>
-            <div className="self-start border-b border-white/10">
-              {faqs.map((f) => (
-                <details key={f.q} className="group border-t border-white/10">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-lg font-light [&::-webkit-details-marker]:hidden">{f.q}<span aria-hidden="true" className="text-2xl font-extralight leading-none text-white/50 transition-transform group-open:rotate-45">+</span></summary>
-                  <p className="pb-6 font-light text-muted">{f.a}</p>
-                </details>
-              ))}
-            </div>
+        <section className="section border-t border-line bg-white">
+          <div className="container-x grid gap-12 lg:grid-cols-12">
+            <h2 className="h2 lg:col-span-4">Perguntas sobre <span className="hl">{s.title.toLowerCase()}.</span></h2>
+            <div className="lg:col-span-8"><Faq items={faqs} /></div>
           </div>
         </section>
       )}
 
-      {/* 7. COMBINE: centralizado, linhas com seta */}
-      <section className="border-t border-white/[0.07]">
-        <div className="mx-auto max-w-5xl px-5 py-24 text-center md:py-36">
-          <p className="eyebrow-g">Combine</p>
-          <h2 className={`${h2} mx-auto max-w-3xl`}>Funciona melhor <span className="hl">junto.</span></h2>
-          <div className="mt-14 border-b border-white/10 text-left">
+      {/* COMBINE */}
+      <section className="section border-t border-line">
+        <div className="container-x">
+          <h2 className="h2 max-w-3xl">Funciona melhor <span className="hl">junto.</span></h2>
+          <div className="mt-12 grid gap-4 md:grid-cols-2">
             {others.map((o) => (
-              <Link key={o.slug} href={`/servicos/${o.slug}`} className="group flex items-center justify-between gap-6 border-t border-white/10 py-8 transition-colors hover:bg-white/[0.025] md:px-3">
-                <div><h3 className="text-2xl font-light">{o.title}</h3><p className="mt-1 text-sm font-light text-muted">{o.for}</p></div>
-                <span aria-hidden="true" className="text-2xl font-extralight text-white/50 transition-transform group-hover:translate-x-2 group-hover:text-white">→</span>
+              <Link key={o.slug} href={`/servicos/${o.slug}`} className="panel spot group flex items-center justify-between gap-6 p-6 transition-shadow hover:shadow-[var(--shadow-lift)] md:p-7">
+                <div className="flex items-center gap-4">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-canvas"><Icon name={o.slug} className="size-5" /></span>
+                  <div><h3 className="text-xl tracking-[-0.025em]">{o.title}</h3><p className="mt-0.5 text-sm text-muted">{o.for}</p></div>
+                </div>
+                <Icon name="arrow" className="size-5 shrink-0 text-faint transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink" />
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 8. CTA FINAL: quase tela cheia */}
-      <section className="glow relative flex min-h-[80svh] flex-col items-center justify-center border-t border-white/[0.07] px-5 py-28 text-center">
-        <p className="eyebrow-g">Próximo passo</p>
-        <h2 className="mx-auto mt-8 max-w-5xl text-[clamp(2.6rem,7vw,6rem)] font-extralight leading-[1.04]">Vamos conversar sobre <span className="hl">{s.title.toLowerCase()}?</span></h2>
-        <p className="mx-auto mt-8 max-w-xl text-lg font-light text-muted">O diagnóstico é gratuito e sem compromisso. Você sai com um plano claro, mesmo que decida não contratar.</p>
-        <div className="mt-12"><Cta href="/contato" id={`servico_${s.slug}_final`}>Solicitar diagnóstico gratuito <span aria-hidden="true">→</span></Cta></div>
-      </section>
+      <ClosingCta title="Vamos conversar sobre" em={`${s.title.toLowerCase()}?`} lead="O diagnóstico é gratuito e sem compromisso. Você sai com um plano claro, mesmo que decida não contratar." id={`servico_${s.slug}_final`} href={wa} />
     </main>
   );
 }
+

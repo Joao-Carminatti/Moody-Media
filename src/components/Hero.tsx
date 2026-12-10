@@ -1,41 +1,73 @@
-import { site } from "@/config/site";
+import Link from "next/link";
+import { site, whatsappLinks, ctaLabel } from "@/config/site";
+import { services } from "@/data/services";
 import { Cta } from "./Cta";
-const dots = [["14%", "12%", "0s"], ["22%", "78%", "1.2s"], ["38%", "6%", "2.4s"], ["52%", "90%", "3.1s"], ["66%", "18%", "4.2s"], ["74%", "70%", "0.6s"], ["84%", "34%", "2s"], ["30%", "50%", "3.6s"], ["90%", "86%", "1.8s"]];
+import { Avatar } from "./Avatar";
+import { Icon } from "./Icon";
+import { WhatsAppLink } from "./WhatsAppLink";
+
+// Frente de cada sócio, resumida das bios em config/site.ts
+const focus = ["Sites e automações", "Tráfego pago"];
 const words = ["Medir", "Otimizar", "Escalar"];
 const d = (n: number) => ({ "--d": `${n}s` }) as React.CSSProperties;
 
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden">
-      <div aria-hidden="true" className="glow absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="drift absolute left-1/2 top-1/3 -z-10 size-[36rem] -translate-x-1/2 rounded-full bg-white/[0.035] blur-[140px]" />
-      {dots.map(([t, l, dl]) => <i key={t + l} aria-hidden="true" style={{ top: t, left: l, "--d": dl } as React.CSSProperties} className="twinkle absolute -z-10 size-[3px] rounded-full bg-white" />)}
-
-      <div className="mx-auto flex min-h-[calc(100svh-4.25rem)] max-w-5xl flex-col items-center justify-center px-5 py-20 text-center">
-        <p className="rise text-sm font-semibold uppercase tracking-[0.4em] md:text-base" style={d(0.1)}>{site.name}</p>
-        <p className="rise label mt-4 !text-[0.65rem] md:!text-xs" style={d(0.25)}>Tráfego pago · Social media · Websites</p>
-        <div className="rise hair mt-7" style={d(0.4)} aria-hidden="true" />
-
-        <h1 className="rise mt-12 text-[clamp(2.7rem,7.4vw,5.75rem)] font-extralight leading-[1.04]" style={d(0.5)}>
-          Crescimento não é <span className="block text-brand">sorte.</span>
-        </h1>
-        <p className="rise mt-9 max-w-2xl text-lg font-light text-white/75 md:text-2xl" style={d(0.8)}>
-          É método aplicado a presença, anúncios e site: planejado, medido e ajustado todo mês.
-        </p>
-
-        <div className="rise mt-12 flex flex-wrap items-center justify-center gap-x-9 gap-y-5" style={d(1.0)}>
-          <Cta href="/contato" id="hero_diagnostico">Agendar diagnóstico gratuito <span aria-hidden="true">→</span></Cta>
-          <Cta href="#metodo" id="hero_metodo" variant="ghost">Conhecer o método</Cta>
-        </div>
-        <p className="rise label mt-8 !text-[0.65rem] !tracking-[0.2em] md:!text-xs" style={d(1.15)}>Gratuito · sem compromisso · direto com os sócios</p>
-
-        <div className="rise mt-14 flex flex-col items-center gap-5" style={d(1.3)}>
-          <div className="hair" aria-hidden="true" />
-          <p className="label !text-[0.7rem] md:!text-sm">
-            <span className="sr-only">Medir, otimizar, escalar.</span>
-            <span aria-hidden="true">{words.map((w, i) => <span key={w} className="cycle" style={d(i * 3)}>{w}{i < 2 ? ", " : "."}{" "}</span>)}</span>
+      <div aria-hidden="true" className="grid-fade absolute inset-0 -z-10 opacity-70" />
+      <div className="container-x grid min-h-[calc(100svh-5rem)] items-center gap-12 pb-16 pt-10 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pb-24">
+        <div className="lg:col-span-7">
+          <h1 className="rise text-[clamp(3rem,8.4vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.045em]" style={d(0.05)}>
+            Crescimento não é <span className="hl">sorte.</span>
+          </h1>
+          <p className="rise lead mt-7 max-w-xl" style={d(0.1)}>
+            É método aplicado a presença, anúncios e site: planejado, medido e ajustado todo mês.
           </p>
-          <div className="flex gap-3" aria-hidden="true">{words.map((w, i) => <i key={w} className="cycle-dot size-1.5 rounded-full bg-[#3a3e4c]" style={d(i * 3)} />)}</div>
+          <div className="rise mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" style={d(0.15)}>
+            <Cta href={whatsappLinks.generic} id="hero" className="!min-h-12 !px-6 !text-base">{ctaLabel}</Cta>
+            <Cta href="#metodo" id="hero_metodo" variant="ghost">Conhecer o método</Cta>
+          </div>
+          <p className="rise mt-6 flex items-center gap-2 text-sm text-muted" style={d(0.2)}>
+            <Icon name="check" className="size-4 text-ink" /> Gratuito · sem compromisso · direto com os sócios
+          </p>
+          <p className="rise mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-6 text-sm font-medium text-ink/80" style={d(0.25)}>
+            <span className="sr-only">Tráfego pago · Social media · Websites</span>
+            {services.map((s) => <span key={s.slug} aria-hidden="true" className="inline-flex items-center gap-2"><Icon name={s.slug} className="size-4 text-muted" />{s.title}</span>)}
+          </p>
+        </div>
+
+        {/* Painel dos sócios: quem você encontra do outro lado */}
+        <div className="rise lg:col-span-5" style={d(0.15)}>
+          <div className="panel spot relative p-2 !shadow-[var(--shadow-lift)]">
+            <div className="rounded-[0.6rem] border border-line bg-canvas/60 p-5 sm:p-6">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-semibold">Sócios</p>
+                <p className="flex items-center gap-2 text-xs text-muted"><span className="live-dot size-2 rounded-full" aria-hidden="true" />Atendimento direto</p>
+              </div>
+              <ul className="mt-5 grid gap-3">
+                {site.partners.map((p, i) => (
+                  <li key={p.name} className="flex items-center gap-3.5 rounded-xl border border-line bg-white p-3.5">
+                    <Avatar name={p.name} i={i} />
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold leading-tight">{p.name}</p>
+                      <p className="mt-0.5 text-sm text-muted">{p.role} · {focus[i]}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                <WhatsAppLink href={whatsappLinks.generic} cta="hero_socios" label="WhatsApp" className="btn btn-dark w-full"><Icon name="chat" className="size-4" />WhatsApp</WhatsAppLink>
+                <Link href="/sobre" className="btn btn-outline w-full">Quem está por trás</Link>
+              </div>
+            </div>
+            <div className="flex items-center justify-between gap-4 px-4 pb-2 pt-3.5">
+              <p className="text-sm text-muted">
+                <span className="sr-only">Medir, otimizar, escalar.</span>
+                <span aria-hidden="true">{words.map((w, i) => <span key={w} className="cycle font-medium" style={d(i * 3)}>{w}{i < 2 ? ", " : "."}{" "}</span>)}</span>
+              </p>
+              <div className="flex w-20 gap-1.5" aria-hidden="true">{words.map((w, i) => <i key={w} className="block h-1 flex-1 overflow-hidden rounded-full bg-line"><i className="cycle-bar block h-full w-full rounded-full" style={d(i * 3)} /></i>)}</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
