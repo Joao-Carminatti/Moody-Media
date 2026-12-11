@@ -1,14 +1,9 @@
-import Link from "next/link";
-import { site, whatsappLinks, ctaLabel } from "@/config/site";
+import { whatsappLinks, ctaLabel } from "@/config/site";
 import { services } from "@/data/services";
 import { Cta } from "./Cta";
-import { Avatar } from "./Avatar";
 import { Icon } from "./Icon";
-import { WhatsAppLink } from "./WhatsAppLink";
+import { HeroScene } from "./HeroScene";
 
-// Frente de cada sócio, resumida das bios em config/site.ts
-const focus = ["Sites e automações", "Tráfego pago"];
-const words = ["Medir", "Otimizar", "Escalar"];
 const d = (n: number) => ({ "--d": `${n}s` }) as React.CSSProperties;
 
 export function Hero() {
@@ -36,38 +31,9 @@ export function Hero() {
           </p>
         </div>
 
-        {/* Painel dos sócios: quem você encontra do outro lado */}
+        {/* Ilustração: contatos chegando de cada canal, com a origem medida */}
         <div className="rise lg:col-span-5" style={d(0.15)}>
-          <div className="panel spot relative p-2 !shadow-[var(--shadow-lift)]">
-            <div className="rounded-[0.6rem] border border-line bg-canvas/60 p-5 sm:p-6">
-              <div className="flex items-center justify-between">
-                <p className="text-sm font-semibold">Sócios</p>
-                <p className="flex items-center gap-2 text-xs text-muted"><span className="live-dot size-2 rounded-full" aria-hidden="true" />Atendimento direto</p>
-              </div>
-              <ul className="mt-5 grid gap-3">
-                {site.partners.map((p, i) => (
-                  <li key={p.name} className="flex items-center gap-3.5 rounded-xl border border-line bg-white p-3.5">
-                    <Avatar name={p.name} i={i} />
-                    <div className="min-w-0">
-                      <p className="truncate font-semibold leading-tight">{p.name}</p>
-                      <p className="mt-0.5 text-sm text-muted">{p.role} · {focus[i]}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-                <WhatsAppLink href={whatsappLinks.generic} cta="hero_socios" label="WhatsApp" className="btn btn-dark w-full"><Icon name="chat" className="size-4" />WhatsApp</WhatsAppLink>
-                <Link href="/sobre" className="btn btn-outline w-full">Quem está por trás</Link>
-              </div>
-            </div>
-            <div className="flex items-center justify-between gap-4 px-4 pb-2 pt-3.5">
-              <p className="text-sm text-muted">
-                <span className="sr-only">Medir, otimizar, escalar.</span>
-                <span aria-hidden="true">{words.map((w, i) => <span key={w} className="cycle font-medium" style={d(i * 3)}>{w}{i < 2 ? ", " : "."}{" "}</span>)}</span>
-              </p>
-              <div className="flex w-20 gap-1.5" aria-hidden="true">{words.map((w, i) => <i key={w} className="block h-1 flex-1 overflow-hidden rounded-full bg-line"><i className="cycle-bar block h-full w-full rounded-full" style={d(i * 3)} /></i>)}</div>
-            </div>
-          </div>
+          <HeroScene />
         </div>
       </div>
     </section>

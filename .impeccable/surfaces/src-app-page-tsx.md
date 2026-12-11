@@ -11,7 +11,7 @@ Scope: the whole marketing site (home, services, portfolio, sobre, contato, lega
 
 Audience and job: Brazilian business owners (South/Southeast), often on a phone between customers, deciding whether to trust a new agency. Action: book the free diagnosis (/contato) or message the partners on WhatsApp. Proof on hand: two real partners and their bios, one real case in development, three labeled demos; no stats or testimonials. Constraints: all existing copy kept word for word; no invented claims; fast on phones.
 
-Memorable moment: the partners are visible and reachable from the first viewport.
+Memorable moment: the 3D phone in the hero showing the customer journey (ad, site, WhatsApp) ending in a contact labelled with its source (site, ads, social) where each new contact ripples from its plate and arrives labelled with its source (decided 2026-12-11: replaces the partners panel; the partners stay in the home section below the services).
 
 Unresolved: real partner photos, logo, final palette (brand look is provisional).
 
@@ -23,7 +23,7 @@ OWN-WORLD: Cool near-white ground (#f6f7f9) with white panels, ink #0c0e13, hair
 
 STORY: The visitor learns that two senior partners (development and paid traffic) run social, ads and site as one measured plan, believes they will deal with those two people directly, and books a diagnosis or opens WhatsApp.
 
-FIRST VIEWPORT: Desktop 12-col: left 7 cols, service line, H1 "Crescimento não é sorte." at about 5.5rem, subcopy, green diagnosis button plus "Conhecer o método" link, microline. Right 5 cols, a partners panel: both partners as monogram rows with role, a live presence dot, and the WhatsApp action. Phone: copy first, primary action above the fold, partners panel directly below.
+FIRST VIEWPORT: Desktop 12-col: left 7 cols, service line, H1 "Crescimento não é sorte." at about 5.5rem, subcopy, green diagnosis button plus "Conhecer o método" link, microline. Right 5 cols, the 3D phone journey (HeroScene): Instagram ad, site, WhatsApp chat, with floating step cards and a new-contact card showing its source. Phone: copy first, primary action above the fold, illustration directly below.
 
 FORM: canon (the standing exit, chosen by the user over the roll), quality bar Linear / Vercel; seed:28775e38244c126f. Signature interaction: pointer-tracked spotlight border on service rows and panels; motion grammar: one orchestrated hero entrance (stagger, blur-to-sharp), header that condenses on scroll, method line drawn by scroll, restrained reveals elsewhere, all off under reduced motion.
 

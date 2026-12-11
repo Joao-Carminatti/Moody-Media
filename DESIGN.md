@@ -240,7 +240,7 @@ A Lift panel framing an inset canvas tray: monogram avatar rows with name and ro
 Numbered tabular discs joined by a 1px line that draws itself with scroll (spring-smoothed); horizontal on desktop, vertical on phones; dark variant on the ink band.
 
 ### Motion
-One orchestrated hero entrance (rise: 12px up, blur 3px to sharp, 0.6s expo-out, staggered by 50ms); restrained reveals elsewhere; header condensing on scroll; method line drawn by scroll. All animation and transitions are off under reduced motion.
+One orchestrated hero entrance (rise: 12px up, blur 3px to sharp, 0.6s expo-out, staggered by 50ms); one ambient 3D loop in the hero illustration (CSS 3D only: a phone that sways gently shows the customer journey the agency builds, an Instagram ad with a tap on "Saiba mais", the site with a tap on "Chamar no WhatsApp", then the WhatsApp chat; step cards float in front at depth and the active one turns ink; a "Novo contato, via anúncio no Instagram" card arrives forward; the scene tilts slightly toward a fine pointer; it pauses offscreen or in a hidden tab and stays still on the chat under reduced motion. The visitor's WhatsApp bubble uses Green Mist, since it is the conversion the green action leads to); restrained reveals elsewhere; header condensing on scroll; method line drawn by scroll. All animation and transitions are off under reduced motion.
 
 ## Do's and Don'ts
 
