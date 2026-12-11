@@ -34,7 +34,7 @@ export default async function Service({ params }: P) {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
 
-      <PageHeader eyebrow={s.title} title={s.headline} em={s.em} lead={s.intro}>
+      <PageHeader eyebrow={s.title} title={s.headline} em={s.em} lead={s.intro} bg={`/servicos/${s.slug}.jpg`}>
         <Reveal delay={0.16}>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Cta href={wa} id={`servico_${s.slug}`} className="!min-h-12 !px-6 !text-base">{ctaLabel}</Cta>

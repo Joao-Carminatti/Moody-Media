@@ -1,10 +1,19 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "./Reveal";
 // O "eyebrow" fica como trilha de navegação discreta, não como rótulo acima do título.
-export function PageHeader({ eyebrow, title, em, lead, children }: { eyebrow?: string; title: string; em?: string; lead?: string; children?: React.ReactNode }) {
+// bg: ilustração de fundo opcional (páginas de serviço). Só no desktop, à direita, esmaecendo para o texto.
+// No celular fica de fora: os textos da ilustração brigariam com o texto da página.
+export function PageHeader({ eyebrow, title, em, lead, bg, children }: { eyebrow?: string; title: string; em?: string; lead?: string; bg?: string; children?: React.ReactNode }) {
   return (
     <section className="relative isolate overflow-hidden border-b border-line">
       <div aria-hidden="true" className="grid-fade absolute inset-0 -z-10 opacity-60" />
+      {bg && (
+        <div aria-hidden="true" className="hero-photo absolute inset-y-0 right-0 -z-10 hidden w-[52%] lg:block">
+          <Image src={bg} alt="" fill priority sizes="52vw" className="object-cover [filter:saturate(0.55)_contrast(1.04)]" />
+          <div className="absolute inset-0 bg-canvas/15" />
+        </div>
+      )}
       <div className="container-x pb-16 pt-12 md:pb-24 md:pt-20">
         {eyebrow && <nav aria-label="Trilha" className="text-sm text-muted"><Link href="/" className="link-line">Início</Link> <span aria-hidden="true" className="px-1.5 text-faint">/</span> <span className="text-ink">{eyebrow}</span></nav>}
         <Reveal delay={0.04}><h1 className="mt-8 max-w-4xl text-[clamp(2.4rem,6vw,4.5rem)] leading-[1] tracking-[-0.04em]">{title}{em && <> <span className="hl">{em}</span></>}</h1></Reveal>

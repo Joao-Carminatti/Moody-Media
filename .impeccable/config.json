@@ -5,5 +5,38 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "design/ilustracoes-servicos/social.html"
+        ],
+        "createdAt": "2026-12-11T21:00:50.054Z",
+        "reason": "agent: source file for a raster illustration; the glowing icons deliberately adapt the user's reference photo (floating glowing icons around a phone)"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "design/ilustracoes-servicos/trafego.html"
+        ],
+        "createdAt": "2026-12-11T21:00:50.078Z",
+        "reason": "agent: false positive; offset drop shadows under devices tinted to the light blue backdrop, page is light, in a raster-illustration source file"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "design/ilustracoes-servicos/websites.html"
+        ],
+        "createdAt": "2026-12-11T21:00:50.139Z",
+        "reason": "agent: false positive; offset drop shadows under devices tinted to the light blue backdrop, page is light, in a raster-illustration source file"
+      }
+    ]
   }
 }

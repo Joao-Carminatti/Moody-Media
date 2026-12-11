@@ -44,7 +44,7 @@ export default function Home() {
                       <h3 className="text-[1.75rem] tracking-[-0.035em] md:text-4xl">{s.title}</h3>
                     </div>
                     <div className="md:col-span-6">
-                      <p className="text-[1.05rem] text-ink">{s.for}</p>
+                      <p className="text-[1.05rem] text-ink">Para {s.for.charAt(0).toLowerCase() + s.for.slice(1)}</p>
                       <ul className="mt-3 flex flex-wrap gap-2">{s.includes.map((x) => <li key={x} className="rounded-full border border-line bg-white px-3 py-1 text-[0.82rem] text-muted">{x}</li>)}</ul>
                     </div>
                     <span className="hidden justify-self-end md:col-span-2 md:flex" aria-hidden="true">
@@ -69,7 +69,7 @@ export default function Home() {
               <Reveal key={p.name} delay={i * 0.08}>
                 <article className="spot flex h-full flex-col rounded-card border border-line bg-canvas p-6 md:p-7">
                   <div className="flex items-center gap-4">
-                    <Avatar name={p.name} i={i} size="size-14 text-base" />
+                    <Avatar name={p.name} photo={p.photo} i={i} size="size-14 text-base" />
                     <div>
                       <h3 className="text-lg leading-tight tracking-[-0.02em]">{p.name}</h3>
                       <p className="mt-0.5 text-sm text-muted">{p.role}</p>
@@ -155,7 +155,7 @@ export default function Home() {
       {/* CTA FINAL */}
       <ClosingCta title="Vamos descobrir a sua" em="oportunidade?" lead="Peça um diagnóstico gratuito e saia com um plano claro, sem compromisso." id="cta_final">
         <div className="mt-10 flex items-center justify-center gap-3 text-sm text-white/65">
-          <span className="flex -space-x-1">{site.partners.map((p, i) => <Avatar key={p.name} name={p.name} i={i} size="size-8 text-[0.7rem] !ring-ink" />)}</span>
+          <span className="flex -space-x-1">{site.partners.map((p, i) => <Avatar key={p.name} name={p.name} photo={p.photo} i={i} size="size-8 text-[0.7rem] !ring-ink" />)}</span>
           Gratuito · sem compromisso · direto com os sócios
         </div>
       </ClosingCta>

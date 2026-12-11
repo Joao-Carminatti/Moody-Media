@@ -12,11 +12,13 @@ export const site = {
   partners: [
   { name: "João Gabriel Braz Carminatti",
     role: "Sócio",
+    photo: "/socios/joao-gabriel.jpg",
     bio: "Sou desenvolvedor e cuido da parte técnica da Moody: sites, integrações e automações. Comecei como desenvolvedor de integração, conectando sistemas por APIs e automatizando processos com Make e n8n.\n\nDesenvolvo os sites em Next.js, React e TypeScript, com foco em velocidade, acessibilidade e conversão. Um anúncio só rende quando a página que recebe o clique carrega rápido e leva o visitante a uma ação. Também conecto o site às ferramentas do dia a dia do cliente, para que cada contato chegue ao lugar certo, sem trabalho manual.\n\nSou formado em Análise e Desenvolvimento de Sistemas e trabalho com Python, SQL e Git. Em cada projeto, trago código limpo, atenção ao detalhe e comunicação clara.",
   },
   {
     name: "João Filipe de Lima Matos",
     role: "Sócio",
+    photo: "/socios/joao-filipe.jpg",
     bio: "Trabalho com tráfego pago há 6 anos. Passei por agências e gerenciei contas B2B e B2C, com grandes orçamentos, do e-commerce que precisa vender todo dia à empresa de tecnologia com ciclo de venda longo.\n\nNesse tempo aprendi que o que separa a campanha que performa da que só gasta não é sorte nem “criativo viral”: é método e medição. Por isso não trabalho só subindo anúncio. Monto o rastreamento de ponta a ponta (GTM, GA4, conversões) para cada real investido ter dado por trás, e cada decisão nascer de número real, não de achismo.\n\nJá rodei campanhas em Meta, Google e LinkedIn, em segmentos bem diferentes. É essa bagagem que eu trago para cada cliente da Moody: estratégia clara, execução técnica e transparência total.",
   },
 ],

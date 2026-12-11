@@ -18,7 +18,7 @@ export default function Sobre() {
               <Reveal key={p.name} delay={i * 0.08}>
                 <article className="panel spot h-full p-7 md:p-9">
                   <div className="flex items-center gap-4">
-                    <Avatar name={p.name} i={i} size="size-16 text-lg" />
+                    <Avatar name={p.name} photo={p.photo} i={i} size="size-16 text-lg" />
                     <div><h3 className="text-xl leading-tight tracking-[-0.025em]">{p.name}</h3><p className="mt-1 text-sm text-muted">{p.role}</p></div>
                   </div>
                   <div className="mt-7 grid gap-4 leading-relaxed text-muted">{p.bio.split("\n\n").map((para) => <p key={para.slice(0, 24)}>{para}</p>)}</div>

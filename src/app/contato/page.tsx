@@ -16,7 +16,7 @@ export default function Contato() {
             <div className="lg:sticky lg:top-28">
               <h2 className="text-2xl tracking-[-0.03em]">Prefere falar direto?</h2>
               <div className="mt-5 flex items-center gap-3">
-                <span className="flex -space-x-2">{site.partners.map((p, i) => <Avatar key={p.name} name={p.name} i={i} />)}</span>
+                <span className="flex -space-x-2">{site.partners.map((p, i) => <Avatar key={p.name} name={p.name} photo={p.photo} i={i} />)}</span>
                 <p className="flex items-center gap-2 text-sm text-muted"><span className="live-dot size-2 rounded-full" aria-hidden="true" />Atendimento direto com os sócios</p>
               </div>
               <ul className="mt-8 grid gap-3">
