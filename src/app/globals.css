@@ -126,7 +126,8 @@ a { text-underline-offset: 0.2em; }
   .grid-fade { background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0) 70%); }
 }
 
-/* Ilustração de fundo do topo das páginas de serviço (só desktop): esmaece para a esquerda (onde fica o texto) e para baixo */
+/* Ilustração de fundo do topo das páginas de serviço: esmaece para a esquerda (onde fica o texto) e para baixo.
+   No celular é um quadro no alto, à direita, atrás do título; no desktop ocupa a metade direita inteira. */
 .hero-photo {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 40%), linear-gradient(to top, transparent, #000 40%);
   -webkit-mask-composite: source-in;
