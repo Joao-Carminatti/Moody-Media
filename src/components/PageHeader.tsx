@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Reveal } from "./Reveal";
 // O "eyebrow" fica como trilha de navegação discreta, não como rótulo acima do título.
 // bg: ilustração de fundo opcional (páginas de serviço). No desktop fica à direita, esmaecendo para o texto.
-// No celular vira um quadro no alto, à direita, atrás do título, com véu claro mais forte para o texto seguir legível.
+// No celular vira um quadro no alto, à direita, atrás do título, bem clara (quase marca d'água) para o texto seguir legível.
 export function PageHeader({ eyebrow, title, em, lead, bg, children }: { eyebrow?: string; title: string; em?: string; lead?: string; bg?: string; children?: React.ReactNode }) {
   return (
     <section className="relative isolate overflow-hidden border-b border-line">
@@ -11,7 +11,7 @@ export function PageHeader({ eyebrow, title, em, lead, bg, children }: { eyebrow
       {bg && (
         <div aria-hidden="true" className="hero-photo absolute right-0 top-0 -z-10 aspect-square w-[92%] lg:bottom-0 lg:aspect-auto lg:w-[52%]">
           <Image src={bg} alt="" fill priority sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover [filter:saturate(0.55)_contrast(1.04)]" />
-          <div className="absolute inset-0 bg-canvas/65 lg:bg-canvas/15" />
+          <div className="absolute inset-0 bg-canvas/[0.86] lg:bg-canvas/15" />
         </div>
       )}
       <div className="container-x pb-16 pt-12 md:pb-24 md:pt-20">
