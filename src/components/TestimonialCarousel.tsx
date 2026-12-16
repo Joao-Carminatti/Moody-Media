@@ -6,11 +6,11 @@ import { Icon } from "./Icon";
 type T = { name: string; role: string; text: string };
 
 // Carrossel de depoimentos: um cartão por vez, troca sozinho.
-// Cada cartão fica 8 segundos; a barra no indicador ativo mostra quanto falta.
+// O tempo de cada cartão acompanha o tamanho do texto, e a barra no indicador ativo mostra quanto falta.
 // Pausa com o mouse em cima, com foco do teclado, fora da tela ou com a aba oculta.
 // Com prefers-reduced-motion não troca sozinho (navegação só pelas setas e indicadores).
 // Todos os cartões ficam empilhados na mesma célula do grid: a altura é a do mais alto, sem pulo de layout.
-const SLIDE_MS = 8000;
+const readMs = (text: string) => Math.min(16000, Math.max(8000, text.length * 32));
 
 export function TestimonialCarousel({ items }: { items: T[] }) {
   const [i, setI] = useState(0);
@@ -95,7 +95,7 @@ export function TestimonialCarousel({ items }: { items: T[] }) {
                         <span
                           key={i}
                           className="tprog absolute inset-0 origin-left rounded-full bg-ink"
-                          style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: running ? "running" : "paused" }}
+                          style={{ animationDuration: `${readMs(t.text)}ms`, animationPlayState: running ? "running" : "paused" }}
                           onAnimationEnd={() => go(i + 1)}
                         />
                       ) : <span className="absolute inset-0 rounded-full bg-ink" />
