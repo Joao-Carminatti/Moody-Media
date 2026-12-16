@@ -6,7 +6,8 @@ export const testimonials: { name: string; role: string; text: string }[] = [
   {
     name: "João Bellinghausen",
     role: "Patex Imports",
-    text: "A gente trabalha com comércio eletrônico, vende no Mercado Livre, na Amazon, na Shopee e no TikTok, e sempre sentiu a necessidade de trazer essas vendas para os clientes comprarem direto com a gente, sem ficar tão refém das plataformas. Isso sempre foi um grande desafio. Então a gente conheceu o João, e ele começou a trabalhar junto com a gente.\n\nNo primeiro mês já vimos um aumento bem bacana e, com 90 dias de trabalho, tivemos um aumento de mais de 50% na receita das vendas diretas, feitas direto com a nossa distribuidora. E o legal é que o João é um cara super atencioso e solícito, explica tudo que a gente questiona e, independente da hora, responde as mensagens. Está sempre de prontidão e tem um trabalho bem próximo da gente.\n\nEu recomendo bastante para quem enfrenta esse mesmo desafio, principalmente o de se desvincular dos marketplaces. Tenho certeza de que os resultados vão melhorar cada vez mais.",
+    // Versão resumida do depoimento original (mesmo sentido e números).
+    text: "A gente vende no Mercado Livre, na Amazon, na Shopee e no TikTok, e sempre quis trazer essas vendas para os clientes comprarem direto com a gente, sem ficar tão refém das plataformas. Com 90 dias de trabalho, tivemos um aumento de mais de 50% na receita das vendas diretas da nossa distribuidora.\n\nO João é super atencioso, explica tudo que a gente questiona e está sempre de prontidão. Recomendo bastante para quem enfrenta esse mesmo desafio de se desvincular dos marketplaces.",
   },
   {
     name: "Edna",

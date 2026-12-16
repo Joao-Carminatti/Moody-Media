@@ -134,3 +134,7 @@ a { text-underline-offset: 0.2em; }
   mask-image: linear-gradient(to right, transparent, #000 40%), linear-gradient(to top, transparent, #000 40%);
   mask-composite: intersect;
 }
+
+/* Barra de progresso do indicador ativo no carrossel de depoimentos */
+@keyframes tprog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.tprog { animation-name: tprog; animation-timing-function: linear; animation-fill-mode: forwards; }
