@@ -118,11 +118,12 @@ export default function Home() {
         <div className="container-x">
           <h2 className="h2 max-w-3xl">O que dizem <span className="hl">os clientes.</span></h2>
           {testimonials.length > 0 ? (
-            <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-14 grid gap-6 md:grid-cols-2">
+              {/* O primeiro depoimento ocupa a largura toda (destaque); os demais seguem em duas colunas. */}
               {testimonials.map((t, i) => (
-                <Reveal key={t.name} delay={i * 0.08} className="h-full">
+                <Reveal key={t.name} delay={i * 0.08} className={`h-full ${i === 0 ? "md:col-span-2" : ""}`}>
                   <figure className="panel spot flex h-full flex-col p-7 md:p-8">
-                    <blockquote className="flex-1 text-lg leading-relaxed text-ink">“{t.text}”</blockquote>
+                    <blockquote className={`flex-1 space-y-4 leading-relaxed text-ink ${i === 0 ? "text-[1.02rem] md:text-lg lg:max-w-[75ch]" : "text-[1.02rem]"}`}>{t.text.split("\n\n").map((para, j, all) => <p key={j}>{j === 0 && "“"}{para}{j === all.length - 1 && "”"}</p>)}</blockquote>
                     <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
                       <Avatar name={t.name} i={i} />
                       <span><span className="block font-semibold leading-tight">{t.name}</span><span className="mt-0.5 block text-sm text-muted">{t.role}</span></span>

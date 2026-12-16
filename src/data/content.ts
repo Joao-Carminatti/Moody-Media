@@ -1,7 +1,24 @@
 // Dados reais entram aqui. Listas vazias => seções ocultas (nada de números ou depoimentos inventados).
 export const stats: { value: number; label: string; suffix?: string }[] = [];
 // DEPOIMENTOS. Só depoimentos reais, enviados pelos clientes. Lista vazia => seção mostra o espaço reservado.
-export const testimonials: { name: string; role: string; text: string }[] = [];
+// Parágrafos separados por linha em branco (\n\n).
+export const testimonials: { name: string; role: string; text: string }[] = [
+  {
+    name: "João Bellinghausen",
+    role: "Patex Imports",
+    text: "A gente trabalha com comércio eletrônico, vende no Mercado Livre, na Amazon, na Shopee e no TikTok, e sempre sentiu a necessidade de trazer essas vendas para os clientes comprarem direto com a gente, sem ficar tão refém das plataformas. Isso sempre foi um grande desafio. Então a gente conheceu o João, e ele começou a trabalhar junto com a gente.\n\nNo primeiro mês já vimos um aumento bem bacana e, com 90 dias de trabalho, tivemos um aumento de mais de 50% na receita das vendas diretas, feitas direto com a nossa distribuidora. E o legal é que o João é um cara super atencioso e solícito, explica tudo que a gente questiona e, independente da hora, responde as mensagens. Está sempre de prontidão e tem um trabalho bem próximo da gente.\n\nEu recomendo bastante para quem enfrenta esse mesmo desafio, principalmente o de se desvincular dos marketplaces. Tenho certeza de que os resultados vão melhorar cada vez mais.",
+  },
+  {
+    name: "Edna",
+    role: "Unique Decor",
+    text: "Antes, investíamos em anúncios, mas não conseguíamos alcançar os resultados que esperávamos. Desde que o João assumiu a gestão do nosso tráfego pago, tivemos um aumento de 40% nos pedidos pelo WhatsApp em apenas três meses!\n\nAlém dos resultados alcançados, destacamos sua atenção, dedicação e disponibilidade para esclarecer nossas dúvidas. O João mantém uma comunicação clara e apresenta relatórios detalhados, permitindo acompanhar de perto o desempenho das campanhas.\n\nEstamos muito satisfeitos com o trabalho e com os resultados dessa parceria. Recomendamos o João para empresas que desejam fortalecer sua presença digital e ampliar suas vendas pela internet.",
+  },
+  {
+    name: "Leonardo",
+    role: "Embalatuba",
+    text: "Aqui na Embalatuba, tivemos uma experiência muito positiva com o trabalho de tráfego pago. Recebemos vários contatos de potenciais clientes através dos anúncios, e alguns desses contatos já se converteram em vendas. Além disso, conseguimos apresentar nossa empresa e nossos produtos para novos clientes, o que é muito importante para o crescimento do nosso negócio.\n\nEstamos satisfeitos com o trabalho e acreditamos que temos potencial para alcançar resultados ainda melhores. Recomendamos!",
+  },
+];
 export const why: [string, string][] = [
   ["Estratégia que une as frentes", "Social, tráfego e site trabalhando com uma meta e um plano só — não três serviços soltos puxando pra lados diferentes."],
   ["Medição e atribuição montadas do zero", "Configuramos GTM, eventos e conversões na sua conta e cruzamos os canais, pra você saber de onde veio cada lead e otimizar com dado limpo."],
