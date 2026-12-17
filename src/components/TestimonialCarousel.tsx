@@ -5,7 +5,7 @@ import { Icon } from "./Icon";
 
 type T = { name: string; role: string; text: string };
 
-// Carrossel de depoimentos: um cartão por vez, troca sozinho.
+// Carrossel de depoimentos (para a faixa escura da home): um cartão por vez, troca sozinho.
 // O tempo de cada cartão acompanha o tamanho do texto, e a barra no indicador ativo mostra quanto falta.
 // Pausa com o mouse em cima, com foco do teclado, fora da tela ou com a aba oculta.
 // Com prefers-reduced-motion não troca sozinho (navegação só pelas setas e indicadores).
@@ -44,13 +44,15 @@ export function TestimonialCarousel({ items }: { items: T[] }) {
       role="region"
       aria-roledescription="carrossel"
       aria-label="Depoimentos de clientes"
-      className="max-w-4xl"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onFocus={() => setFocus(true)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setFocus(false); }}
     >
-      <div className="grid" aria-live={running ? "off" : "polite"}>
+      {/* Cartão branco sobre a faixa escura, canto inferior direito bem arredondado e uma placa deslocada atrás (profundidade). */}
+      <div className="relative">
+        <div aria-hidden="true" className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-[1.5rem] rounded-br-[3.5rem] bg-white/[0.08] ring-1 ring-white/10 md:translate-x-4 md:translate-y-4 md:rounded-[1.75rem] md:rounded-br-[5rem]" />
+      <div className="relative grid" aria-live={running ? "off" : "polite"}>
         {items.map((t, k) => {
           const on = k === i;
           return (
@@ -61,12 +63,13 @@ export function TestimonialCarousel({ items }: { items: T[] }) {
               aria-label={`${k + 1} de ${n}`}
               aria-hidden={!on}
               inert={!on}
-              className={`panel spot col-start-1 row-start-1 flex flex-col p-6 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none md:p-12 ${on ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0"}`}
+              className={`relative col-start-1 row-start-1 flex flex-col overflow-hidden rounded-[1.5rem] rounded-br-[3.5rem] bg-white p-6 pb-7 text-ink shadow-lift transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none md:rounded-[1.75rem] md:rounded-br-[5rem] md:p-11 ${on ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0"}`}
             >
-              <blockquote className="flex-1 space-y-3.5 text-[0.98rem] leading-relaxed text-ink md:space-y-4 md:text-xl md:leading-relaxed">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="pointer-events-none absolute bottom-6 right-8 size-16 rotate-180 fill-line md:bottom-9 md:right-14 md:size-24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" /></svg>
+              <blockquote className="relative flex-1 space-y-3.5 text-[0.98rem] leading-relaxed md:space-y-4 md:text-lg md:leading-relaxed">
                 {t.text.split("\n\n").map((para, j, all) => <p key={j}>{j === 0 && "“"}{para}{j === all.length - 1 && "”"}</p>)}
               </blockquote>
-              <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5 md:mt-8 md:pt-6">
+              <figcaption className="relative mt-7 flex items-center gap-3 md:mt-9">
                 <Avatar name={t.name} i={k} />
                 <span><span className="block font-semibold leading-tight">{t.name}</span><span className="mt-0.5 block text-sm text-muted">{t.role}</span></span>
               </figcaption>
@@ -74,9 +77,10 @@ export function TestimonialCarousel({ items }: { items: T[] }) {
           );
         })}
       </div>
+      </div>
 
       {n > 1 && (
-        <div className="mt-6 flex items-center justify-between gap-4">
+        <div className="mt-8 flex items-center justify-between gap-4 md:mt-10">
           <div className="flex items-center gap-2">
             {items.map((t, k) => {
               const on = k === i;
@@ -89,16 +93,16 @@ export function TestimonialCarousel({ items }: { items: T[] }) {
                   aria-current={on}
                   className="group grid h-11 place-items-center"
                 >
-                  <span className={`relative block h-1.5 overflow-hidden rounded-full bg-line-strong transition-[width] duration-500 ${on ? "w-12" : "w-6 group-hover:bg-muted"}`}>
+                  <span className={`relative block h-1.5 overflow-hidden rounded-full bg-white/20 transition-[width] duration-500 ${on ? "w-12" : "w-6 group-hover:bg-white/40"}`}>
                     {on && (
                       auto ? (
                         <span
                           key={i}
-                          className="tprog absolute inset-0 origin-left rounded-full bg-ink"
+                          className="tprog absolute inset-0 origin-left rounded-full bg-white"
                           style={{ animationDuration: `${readMs(t.text)}ms`, animationPlayState: running ? "running" : "paused" }}
                           onAnimationEnd={() => go(i + 1)}
                         />
-                      ) : <span className="absolute inset-0 rounded-full bg-ink" />
+                      ) : <span className="absolute inset-0 rounded-full bg-white" />
                     )}
                   </span>
                 </button>
@@ -106,10 +110,10 @@ export function TestimonialCarousel({ items }: { items: T[] }) {
             })}
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => go(i - 1)} aria-label="Depoimento anterior" className="grid size-11 place-items-center rounded-full border border-line bg-white text-ink transition-colors hover:border-ink/40">
+            <button type="button" onClick={() => go(i - 1)} aria-label="Depoimento anterior" className="grid size-11 place-items-center rounded-full border border-white/20 text-white transition-colors hover:border-white">
               <Icon name="arrow" className="size-4 rotate-180" />
             </button>
-            <button type="button" onClick={() => go(i + 1)} aria-label="Próximo depoimento" className="grid size-11 place-items-center rounded-full border border-line bg-white text-ink transition-colors hover:border-ink/40">
+            <button type="button" onClick={() => go(i + 1)} aria-label="Próximo depoimento" className="grid size-11 place-items-center rounded-full border border-white/20 text-white transition-colors hover:border-white">
               <Icon name="arrow" className="size-4" />
             </button>
           </div>

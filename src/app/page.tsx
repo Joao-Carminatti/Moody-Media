@@ -115,15 +115,25 @@ export default function Home() {
       </section>
 
       {/* DEPOIMENTOS: só depoimentos reais (src/data/content.ts → testimonials) */}
-      <section id="depoimentos" className="section scroll-mt-20 border-t border-line bg-white">
-        <div className="container-x">
-          <h2 className="h2 max-w-3xl">O que dizem <span className="hl">os clientes.</span></h2>
+      <section id="depoimentos" className="on-dark ink-band section relative scroll-mt-20 overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/3 h-96 w-[40rem] rounded-full bg-white/[0.05] blur-3xl" />
+        <div className="container-x relative">
           {testimonials.length > 0 ? (
-            <Reveal className="mt-14"><TestimonialCarousel items={testimonials} /></Reveal>
-          ) : (
-            <div className="mt-14 rounded-card border border-dashed border-line-strong bg-canvas px-6 py-14 text-center md:py-20">
-              <p className="mx-auto max-w-md text-muted">Em breve, os depoimentos dos nossos clientes aparecem aqui.</p>
+            <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+              <div className="lg:order-2 lg:col-span-5">
+                <p className="flex items-center gap-2.5 text-sm font-medium text-white/60"><span aria-hidden="true" className="live-dot size-2 rounded-full" />Depoimentos</p>
+                <h2 className="h2 mt-5">O que dizem <span className="hl">os clientes.</span></h2>
+                <p className="mt-6 max-w-md text-lg leading-relaxed text-white/60">Empresas que já trabalham com a {site.name} contam, com as próprias palavras, como foi a parceria.</p>
+              </div>
+              <Reveal className="lg:order-1 lg:col-span-7"><TestimonialCarousel items={testimonials} /></Reveal>
             </div>
+          ) : (
+            <>
+              <h2 className="h2 max-w-3xl">O que dizem <span className="hl">os clientes.</span></h2>
+              <div className="mt-14 rounded-card border border-dashed border-white/20 px-6 py-14 text-center md:py-20">
+                <p className="mx-auto max-w-md text-white/60">Em breve, os depoimentos dos nossos clientes aparecem aqui.</p>
+              </div>
+            </>
           )}
         </div>
       </section>
