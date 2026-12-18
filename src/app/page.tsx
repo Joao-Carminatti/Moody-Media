@@ -125,7 +125,7 @@ export default function Home() {
                 <h2 className="h2 mt-5">O que dizem <span className="hl">os clientes.</span></h2>
                 <p className="mt-6 max-w-md text-lg leading-relaxed text-white/60">Empresas que já trabalham com a {site.name} contam, com as próprias palavras, como foi a parceria.</p>
               </div>
-              <Reveal className="lg:order-1 lg:col-span-7"><TestimonialCarousel items={testimonials} /></Reveal>
+              <Reveal className="lg:order-1 lg:col-span-7"><div className="max-w-xl"><TestimonialCarousel items={testimonials} /></div></Reveal>
             </div>
           ) : (
             <>
