@@ -46,7 +46,7 @@ export default function Home() {
                     </div>
                     <div className="md:col-span-6">
                       <p className="text-[1.05rem] text-ink">Para {s.for.charAt(0).toLowerCase() + s.for.slice(1)}</p>
-                      <ul className="mt-3 flex flex-wrap gap-2">{s.includes.map((x) => <li key={x} className="rounded-full border border-line bg-white px-3 py-1 text-[0.82rem] text-muted">{x}</li>)}</ul>
+                      <ul className="mt-3 flex flex-wrap gap-2">{s.includes.map((x) => <li key={x} className="text-balance rounded-[1rem] border border-line bg-white px-3 py-1 text-[0.82rem] text-muted">{x}</li>)}</ul>
                     </div>
                     <span className="hidden justify-self-end md:col-span-2 md:flex" aria-hidden="true">
                       <span className="grid size-11 place-items-center rounded-full border border-line text-ink transition-all duration-300 group-hover:translate-x-1 group-hover:border-ink"><Icon name="arrow" className="size-4" /></span>
@@ -56,6 +56,30 @@ export default function Home() {
               ))}
             </ul>
           </Reveal>
+        </div>
+      </section>
+
+      {/* DEPOIMENTOS: só depoimentos reais (src/data/content.ts → testimonials) */}
+      <section id="depoimentos" className="on-dark ink-band section relative scroll-mt-20 overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/3 h-96 w-[40rem] rounded-full bg-white/[0.05] blur-3xl" />
+        <div className="container-x relative">
+          {testimonials.length > 0 ? (
+            <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+              <div className="lg:order-2 lg:col-span-5">
+                <p className="flex items-center gap-2.5 text-sm font-medium text-white/60"><span aria-hidden="true" className="live-dot size-2 rounded-full" />Depoimentos</p>
+                <h2 className="h2 mt-5">O que dizem <span className="hl">os clientes.</span></h2>
+                <p className="mt-6 max-w-md text-lg leading-relaxed text-white/60">Empresas que já trabalham com a {site.name} contam, com as próprias palavras, como foi a parceria.</p>
+              </div>
+              <Reveal className="lg:order-1 lg:col-span-7"><div className="max-w-xl"><TestimonialCarousel items={testimonials} /></div></Reveal>
+            </div>
+          ) : (
+            <>
+              <h2 className="h2 max-w-3xl">O que dizem <span className="hl">os clientes.</span></h2>
+              <div className="mt-14 rounded-card border border-dashed border-white/20 px-6 py-14 text-center md:py-20">
+                <p className="mx-auto max-w-md text-white/60">Em breve, os depoimentos dos nossos clientes aparecem aqui.</p>
+              </div>
+            </>
+          )}
         </div>
       </section>
 
@@ -103,38 +127,15 @@ export default function Home() {
           <h2 className="h2 max-w-3xl">O que nos <span className="hl">diferencia.</span></h2>
           <Reveal className="mt-14" y={24}>
           <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-2">
-            {why.map(([t, d]) => (
+            {why.map(([t, d, tech]) => (
               <div key={t} className="spot h-full bg-white p-7 md:p-10">
                 <h3 className="text-xl tracking-[-0.025em] md:text-2xl">{t}</h3>
                 <p className="mt-3 max-w-md leading-relaxed text-muted">{d}</p>
+                {tech && <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{tech}</p>}
               </div>
             ))}
           </div>
           </Reveal>
-        </div>
-      </section>
-
-      {/* DEPOIMENTOS: só depoimentos reais (src/data/content.ts → testimonials) */}
-      <section id="depoimentos" className="on-dark ink-band section relative scroll-mt-20 overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/3 h-96 w-[40rem] rounded-full bg-white/[0.05] blur-3xl" />
-        <div className="container-x relative">
-          {testimonials.length > 0 ? (
-            <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-              <div className="lg:order-2 lg:col-span-5">
-                <p className="flex items-center gap-2.5 text-sm font-medium text-white/60"><span aria-hidden="true" className="live-dot size-2 rounded-full" />Depoimentos</p>
-                <h2 className="h2 mt-5">O que dizem <span className="hl">os clientes.</span></h2>
-                <p className="mt-6 max-w-md text-lg leading-relaxed text-white/60">Empresas que já trabalham com a {site.name} contam, com as próprias palavras, como foi a parceria.</p>
-              </div>
-              <Reveal className="lg:order-1 lg:col-span-7"><div className="max-w-xl"><TestimonialCarousel items={testimonials} /></div></Reveal>
-            </div>
-          ) : (
-            <>
-              <h2 className="h2 max-w-3xl">O que dizem <span className="hl">os clientes.</span></h2>
-              <div className="mt-14 rounded-card border border-dashed border-white/20 px-6 py-14 text-center md:py-20">
-                <p className="mx-auto max-w-md text-white/60">Em breve, os depoimentos dos nossos clientes aparecem aqui.</p>
-              </div>
-            </>
-          )}
         </div>
       </section>
 

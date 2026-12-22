@@ -20,11 +20,12 @@ export const testimonials: { name: string; role: string; text: string }[] = [
     text: "Aqui na Embalatuba, tivemos uma experiência muito positiva com o trabalho de tráfego pago. Recebemos vários contatos de potenciais clientes através dos anúncios, e alguns desses contatos já se converteram em vendas. Além disso, conseguimos apresentar nossa empresa e nossos produtos para novos clientes, o que é muito importante para o crescimento do nosso negócio.\n\nEstamos satisfeitos com o trabalho e acreditamos que temos potencial para alcançar resultados ainda melhores. Recomendamos!",
   },
 ];
-export const why: [string, string][] = [
-  ["Estratégia que une as frentes", "Social, tráfego e site trabalhando com uma meta e um plano só — não três serviços soltos puxando pra lados diferentes."],
-  ["Medição e atribuição montadas do zero", "Configuramos GTM, eventos e conversões na sua conta e cruzamos os canais, pra você saber de onde veio cada lead e otimizar com dado limpo."],
-  ["Site pensado pra converter", "Velocidade, estrutura e CRO. Não é site bonito que não traz cliente — é página feita pra vender."],
-  ["Otimização por dado, não achismo", "Decisões por CPA, ROAS e CTR reais, com ajuste contínuo mês a mês — não por “feeling”."],
+// DIFERENCIAIS (home e Sobre): [benefício, explicação, termo técnico opcional, exibido menor no final].
+export const why: [string, string, string?][] = [
+  ["Uma única estratégia, foco em vendas", "Social, tráfego e site com uma meta e um plano só — não três serviços soltos puxando pra lados diferentes. Tudo trabalhando pra te trazer cliente."],
+  ["Você sabe de onde vem cada cliente", "A gente mede tudo na sua conta pra mostrar, de verdade, qual anúncio e qual canal trouxe cada contato e cada venda. Você enxerga pra onde vai cada real — sem achismo.", "(Medição, eventos e conversões montados do zero com GTM.)"],
+  ["Um site feito pra vender, não só pra ser bonito", "Rápido, claro e pensado pra transformar visita em cliente. Site bonito que não traz contato não serve — o seu é feito pra converter."],
+  ["A gente ajusta pelo que dá resultado — e te mostra tudo", "Mês a mês, melhoramos o que funciona e cortamos o que não traz retorno. Decisão por número real, não por “feeling” — e você recebe um relatório claro.", "(Acompanhamos CPA, ROAS e CTR.)"],
 ];
 export const serviceFaq: Record<string, { q: string; a: string }[]> = {
   "social-media": [
@@ -49,7 +50,7 @@ export const serviceFaq: Record<string, { q: string; a: string }[]> = {
     { q: "Vocês escrevem os textos do site?", a: "Sim, a criação de conteúdo das páginas está inclusa — textos pensados pra converter, não só pra preencher espaço." },
   ],
 };
-// Bloco "Prazo e investimento" de cada serviço.
+// Textos de "Prazo e investimento" de cada serviço. Fora do site no teste atual (branch teste-secoes).
 export const serviceTerms: Record<string, string> = {
   "trafego-pago": "Plano mínimo de 3 meses — é o tempo real pra montar a medição, testar hipóteses e a otimização começar a compor resultado. O investimento em gestão varia conforme os objetivos e o escopo de cada cliente e é apresentado na proposta. A verba de anúncios é separada e paga direto às plataformas.",
   "social-media": "Plano mínimo de 3 meses — tempo necessário pra estruturar a linha editorial, produzir com consistência e a presença começar a gerar resultado. O investimento varia conforme a quantidade de conteúdo e o escopo de cada plano, apresentado na proposta.",

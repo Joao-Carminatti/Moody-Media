@@ -9,8 +9,9 @@ export type Service = {
   headline: string; // texto antes do destaque serifado do H1
   em: string; // trecho em destaque (serifado itálico)
   intro: string;
+  painsTitle?: [string, string]; // título da seção de dores: [texto, destaque]. Sem ele, usa o padrão da página.
   pains: [string, string][];
-  deliverables: [string, string][];
+  deliverables: [string, string, string?][]; // [título, explicação, termo técnico opcional, menor no final]
   steps: [string, string][];
   metrics: string[];
   note?: string;
@@ -23,8 +24,8 @@ const allServices: Service[] = [
     for: "Quem precisa de presença consistente e profissional.",
     includes: ["Planejamento de conteúdo", "Criação e publicação", "Relatório mensal"],
     result: "Marca clara e constante nas redes.",
-    headline: "Redes sociais com",
-    em: "estratégia, não improviso.",
+    headline: "Redes sociais que mostram o que você vende",
+    em: "e\u00a0trazem contato.",
     intro: "Transformamos o perfil da sua empresa em um canal que explica o que você vende, gera confiança e leva o cliente até o contato. Tudo planejado em calendário, com linha editorial definida e relatório todo mês.",
     pains: [
       ["Conteúdo sem linha editorial", "Cada post fala de um assunto e o perfil não deixa claro o que você faz nem por que escolher você."],
@@ -52,15 +53,15 @@ const allServices: Service[] = [
     slug: "trafego-pago",
     title: "Tráfego Pago",
     for: "Quem quer gerar contatos e vendas com anúncios.",
-    includes: ["Meta Ads e Google Ads", "Rastreamento de conversões", "Otimização contínua"],
+    includes: ["Meta Ads e Google Ads", "Você vê quais anúncios trazem cliente de verdade", "Otimização contínua"],
     result: "Decisões guiadas por dados. Sem promessa de resultado garantido.",
-    headline: "Anúncios que você consegue",
-    em: "medir e otimizar.",
+    headline: "Anúncios que viram contato e venda\u00a0—",
+    em: "e você vê cada real investido.",
     intro: "Gerimos campanhas no Meta Ads e no Google Ads com rastreamento de ponta a ponta. Você sabe quanto investiu, quantos contatos chegaram e quanto cada um custou, e a cada semana ajustamos o que os dados mostram.",
+    painsTitle: ["Você investe em marketing, mas os resultados", "não acompanham?"],
     pains: [
-      ["Anúncio sem rastreamento", "Sem pixel e conversões configurados, você otimiza no escuro e paga pelo clique errado."],
-      ["Verba espalhada", "Campanhas sem hipótese definida gastam orçamento sem aprender nada com ele."],
-      ["Cliques que não viram contato", "O anúncio funciona, mas a página de destino ou o atendimento deixam a venda escapar."],
+      ["Você anuncia, mas não sabe o que realmente funciona.", "Investe todos os meses, mas não consegue identificar quais campanhas realmente trazem clientes para o seu negócio."],
+      ["Seu orçamento acaba, mas as vendas não acontecem.", "Você sente que está gastando dinheiro com publicidade, sem ter clareza sobre o retorno desse investimento."],
     ],
     deliverables: [
       ["Auditoria de conta", "Revisão de contas, públicos e histórico de anúncios, quando já existirem."],
@@ -78,13 +79,12 @@ const allServices: Service[] = [
       ["Relatório", "Prestação de contas mensal e planejamento do próximo ciclo."],
     ],
     metrics: ["Custo por lead ou contato", "Taxa de conversão da página de destino", "Investimento versus resultado", "Qualidade dos contatos gerados"],
-    note: "O investimento em anúncios é pago direto às plataformas. Nosso serviço de gestão é cobrado à parte. Não prometemos resultado garantido.",
   },
   {
     slug: "websites",
     title: "Websites",
     for: "Quem precisa de um site rápido que converta.",
-    includes: ["Design sob medida", "SEO técnico", "Alta performance"],
+    includes: ["Design sob medida", "Preparado pra aparecer no Google e carregar rápido", "Pronto para receber anúncios"],
     result: "Vitrine rápida, acessível e pronta para anúncios.",
     headline: "Sites rápidos que",
     em: "transformam clique em contato.",
@@ -96,10 +96,10 @@ const allServices: Service[] = [
     ],
     deliverables: [
       ["Design sob medida", "Layout pensado para a sua marca e para o seu público, sem template genérico."],
-      ["Desenvolvimento moderno", "Código em Next.js e TypeScript, rápido, seguro e fácil de evoluir."],
-      ["SEO técnico", "Estrutura, metadados e velocidade preparados para o Google encontrar e entender o site."],
+      ["Tecnologia moderna", "Site rápido, seguro e fácil de crescer junto com o negócio.", "(Feito em Next.js e TypeScript.)"],
+      ["Pronto pro Google", "Seu site preparado pra aparecer nas buscas e carregar rápido."],
       ["Landing pages", "Páginas focadas em conversão, prontas para receber o tráfego dos anúncios."],
-      ["Performance medida", "Metas de desempenho e acessibilidade verificadas com Lighthouse."],
+      ["Velocidade comprovada", "Medimos a velocidade antes de entregar, pra carregar rápido de verdade.", "(Testado com Lighthouse.)"],
       ["Publicação", "Domínio, hospedagem e colocação no ar combinados em contrato."],
     ],
     steps: [
@@ -142,9 +142,5 @@ export const faq = [
   {
     q: "Em quanto tempo vejo resultados?",
     a: "Depende da frente. Tráfego costuma dar os primeiros sinais em algumas semanas, mas o resultado consistente vem depois do aprendizado e da otimização — por isso o contrato de 3 meses. Site e SEO maturam mais devagar. A gente deixa o prazo de cada coisa claro já no diagnóstico.",
-  },
-  {
-    q: "Quem paga os anúncios?",
-    a: "A verba dos anúncios é sempre sua e paga direto nas plataformas (Meta, Google, LinkedIn). Nossa cobrança é só a gestão, separada — assim você tem controle total do investimento e transparência de pra onde vai cada real.",
   },
 ];

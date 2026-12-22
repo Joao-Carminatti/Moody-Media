@@ -32,10 +32,11 @@ export default function Sobre() {
         <div className="container-x">
           <h2 className="h2 max-w-3xl">Princípios que <span className="hl">guiam o trabalho.</span></h2>
           <div className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2">
-            {why.map(([t, d]) => (
+            {why.map(([t, d, tech]) => (
               <div key={t} className="border-t border-line pt-6">
                 <h3 className="text-xl tracking-[-0.025em]">{t}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{d}</p>
+                {tech && <p className="mt-2 text-sm leading-relaxed text-muted">{tech}</p>}
               </div>
             ))}
           </div>

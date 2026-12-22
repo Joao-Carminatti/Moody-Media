@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site, serviceWhatsapp, ctaLabel } from "@/config/site";
 import { services } from "@/data/services";
-import { serviceFaq, serviceTerms } from "@/data/content";
+import { serviceFaq } from "@/data/content";
 import { Cta } from "@/components/Cta";
 import { Reveal } from "@/components/Reveal";
 import { TimelineH } from "@/components/TimelineH";
@@ -41,17 +41,12 @@ export default async function Service({ params }: P) {
             <Cta href="#entregaveis" id={`servico_${s.slug}_entregaveis`} variant="ghost">Ver entregáveis</Cta>
           </div>
         </Reveal>
-        <dl className="panel mt-14 grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          <div className="p-5 md:p-6"><dt className="text-sm text-muted">Para quem é</dt><dd className="mt-1.5 font-medium">{s.for}</dd></div>
-          <div className="p-5 md:p-6"><dt className="text-sm text-muted">O que você leva</dt><dd className="mt-1.5 font-medium">{s.result}</dd></div>
-          <div className="p-5 md:p-6"><dt className="text-sm text-muted">Prazo e investimento</dt><dd className="mt-1.5 text-[0.95rem] leading-relaxed text-ink/85">{serviceTerms[s.slug]}</dd></div>
-        </dl>
       </PageHeader>
 
       {/* PROBLEMAS */}
       <section className="section">
         <div className="container-x grid gap-12 lg:grid-cols-12">
-          <h2 className="h2 lg:col-span-5">Problemas que costumamos <span className="hl">resolver.</span></h2>
+          <h2 className="h2 lg:col-span-5">{s.painsTitle?.[0] ?? "Problemas que costumamos"} <span className="hl">{s.painsTitle?.[1] ?? "resolver."}</span></h2>
           <ul className="grid gap-4 lg:col-span-7">
             {s.pains.map(([t, d], i) => (
               <li key={t}>
@@ -76,12 +71,13 @@ export default async function Service({ params }: P) {
           </div>
           <Reveal className="mt-14" y={24}>
           <ul className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {s.deliverables.map(([t, d]) => (
+            {s.deliverables.map(([t, d, tech]) => (
               <li key={t} className="bg-white">
                 <div>
                   <div className="spot h-full p-6 md:p-8">
                     <h3 className="text-lg tracking-[-0.02em]">{t}</h3>
                     <p className="mt-2 leading-relaxed text-muted">{d}</p>
+                    {tech && <p className="mt-2 text-sm leading-relaxed text-muted">{tech}</p>}
                   </div>
                 </div>
               </li>
